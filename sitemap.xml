@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://your-domain.example/</loc>
+  </url>
+  <url>
+    <loc>https://your-domain.example/blog/</loc>
+  </url>
+  <url>
+    <loc>https://your-domain.example/privacy.html</loc>
+  </url>
+  <url>
+    <loc>https://your-domain.example/blog/industrial-information-that-stays-useful.html</loc>
+  </url>
+  <url>
+    <loc>https://your-domain.example/blog/from-mechanical-design-to-digital-products.html</loc>
+  </url>
+  <url>
+    <loc>https://your-domain.example/blog/designing-simulations-for-clearer-decisions.html</loc>
+  </url>
+</urlset>

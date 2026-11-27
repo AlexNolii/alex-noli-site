@@ -1,0 +1,34 @@
+(() => {
+  'use strict';
+  const button = document.getElementById('language-toggle');
+  const form = document.getElementById('newsletter-form');
+  const field = document.getElementById('newsletter-email');
+  const status = document.getElementById('newsletter-status');
+  const consent = document.getElementById('newsletter-consent');
+  const year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+  function changeLanguage(lang) {
+    const french = lang === 'fr';
+    document.documentElement.lang = lang;
+    if (button) { button.textContent = french ? 'EN ↗' : 'FR ↗'; button.setAttribute('aria-label', french ? 'Switch to English' : 'Passer en français'); }
+    if (field) { field.placeholder = french ? 'votre@email.fr' : 'you@example.com'; field.setAttribute('aria-label', french ? 'Votre adresse e-mail' : 'Your email address'); }
+    document.title = french ? 'Alex Noli — Ingénieur mécanique & créateur de produits' : 'Alex Noli — Mechanical Engineer & Product Builder';
+    const diagram = document.querySelector('.diagram-scroll');
+    if (diagram) diagram.setAttribute('aria-label', french ? 'Démarche : des idées brouillonnes à une conception clarifiée par itérations.' : 'Design process: from rough ideas to progressively refined products.');
+    if (status) status.textContent = '';
+    try { localStorage.setItem('alex-noli-lang',lang); } catch (_) {}
+  }
+  let saved='en'; try { if (localStorage.getItem('alex-noli-lang')==='fr') saved='fr'; } catch(_) {}
+  changeLanguage(saved);
+  if (button) button.addEventListener('click', () => changeLanguage(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+  if (form) form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity() || !consent.checked) return;
+    const fr=document.documentElement.lang==='fr';
+    const email=field.value.trim();
+    const subject=fr?'Demande de réception de la newsletter — Alex Noli':'Alex Noli newsletter request';
+    const body=fr?`Bonjour,\n\nJe souhaite recevoir les notes Alex Noli sur l'ingénierie, le design et les produits numériques.\nAdresse : ${email}\n\nJ'accepte les e-mails occasionnels et peux me désinscrire par réponse. Merci de confirmer ma demande.`:`Hello,\n\nI would like to receive Alex Noli's occasional notes about engineering, design and digital products.\nEmail: ${email}\n\nI agree to receive occasional messages and can unsubscribe by replying. Please confirm this request.`;
+    status.textContent=fr?'Un e-mail va s’ouvrir. Envoyez-le pour demander votre inscription ; aucune inscription n’est encore confirmée.':'Your email app will open. Send the message to request updates; you are not subscribed yet.';
+    window.location.href=`mailto:alexandre.nicoletti@hotmail.fr?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+})();

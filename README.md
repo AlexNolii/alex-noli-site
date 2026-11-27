@@ -1,0 +1,40 @@
+# Alex Noli — concept unifié (2026-11-26)
+
+## Positionnement
+Mechanical Engineer · Product Builder. Ingénierie, design industriel et produits numériques indépendants. Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
+
+## Organisation visuelle
+- **Gauche** : portrait rond, biographie factuelle, contacts, newsletter.
+- **Droite** : schéma itératif (brouillon vers solution lisible), MatricID / Duoasis / Nymero avec leurs véritables SVG, trois disciplines du consulting illustrées par des schémas génériques, blog bilingue, dessins et lieux inspirants.
+- Fond presque noir, texte blanc cassé, accent bleu acier. Couleurs supplémentaires réservées au schéma.
+- Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
+
+## Ce qui n'est pas revendiqué
+- Aucun chiffre d'affaires, pilote client, collaboration industrielle ou résultat non vérifié.
+- MatricID est indiqué **en développement**.
+- Aucun nom/logo d'ancien employeur ou client, fichier CAO, modèle de cabine ou portfolio PDF n'est exposé.
+- Les dessins techniques du consulting sont **génériques** (dessinés spécifiquement pour le site), pas des projets clients.
+- Aucune « NDA » ne peut à elle seule autoriser la transmission de travaux appartenant à des tiers.
+
+## Newsletter et blog
+- Blog : 3 articles FR/EN + index ; les articles sont des textes de départ à relire avant publication, avec une ligne éditoriale constructive.
+- Formulaire de newsletter : **mailto de demande volontaire**, avec une seule case de consentement. Un clic ne constitue pas une inscription confirmée. **Aucune campagne automatique ni base d'abonnés n'existe dans la V1.**
+- Pour une vraie newsletter : connecter une solution opt-in / double confirmation (p. ex. Brevo), une liste de diffusion et un lien de désinscription. Transformer les nouveaux articles en **brouillons de campagne**, puis approuver avant envoi.
+- Le flux RSS et le sitemap ont un **domaine temporaire** dans les fichiers, non utilisable pour la diffusion. Avant publication, exécuter `python scripts/set_site_url.py https://DOMAINE-QUE-TU-CONTROLES` afin de remplacer `your-domain.example` et générer les canonicals. Ne pas publier les fichiers SEO sans cette étape.
+
+## Publication
+1. Relire le contenu, vérifier l'identité et les droits sur tous les visuels.
+2. Choisir le domaine et exécuter le script `set_site_url.py`.
+3. Publier le contenu de ce dossier dans GitHub Pages (site statique ; attention aux conditions d'utilisation si le site devient principalement commercial).
+4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
+5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
+
+**Le site est une proposition prête à prévisualiser ; il n'est pas encore en ligne.**
+
+## Pilotage solo — complément du 27 novembre 2026
+
+La réflexion commerciale et le plan d'apprentissage sont conservés séparément dans le dossier privé `Alex_Noli/00_Strategie_PRIVE`, fichier `Strategie_Solopreneur_Alex_Noli_2026-11-27.md`. Ils complètent le concept unifié et la stratégie de communication/confidentialité V2.
+
+Le site contribue aux échanges qualifiés par des enseignements publiables, des fonctions déjà accessibles et des faits vérifiés. Le suivi distingue visibilité, usage, inscription confirmée et vente. Les hypothèses commerciales, budgets, informations clients et plans internes restent dans la note privée ; ils ne sont pas ajoutés aux pages publiques.
+
+Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
