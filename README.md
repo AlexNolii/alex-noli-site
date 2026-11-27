@@ -6,7 +6,8 @@ Mechanical Engineer · Product Builder. Ingénierie, design industriel et produi
 ## Organisation visuelle
 - **Gauche** : portrait rond, biographie factuelle, contacts, newsletter.
 - **Droite** : schéma itératif (brouillon vers solution lisible), MatricID / Duoasis / Nymero avec leurs véritables SVG, trois disciplines du consulting illustrées par des schémas génériques, blog bilingue, dessins et lieux inspirants.
-- Fond presque noir, texte blanc cassé, accent bleu acier. Couleurs supplémentaires réservées au schéma.
+- Palette « graphite et cuivre » (27 novembre 2026) : fond graphite chaud, texte blanc cassé, un seul accent cuivre. Portrait sur fond cuivre (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`).
+- Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
 
 ## Ce qui n'est pas revendiqué
