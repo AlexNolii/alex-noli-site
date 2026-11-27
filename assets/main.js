@@ -7,10 +7,16 @@
   const consent = document.getElementById('newsletter-consent');
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
+  // The process diagram scrolls sideways on small screens: make it keyboard-reachable only then.
+  const scroller = document.querySelector('.diagram-scroll');
+  const syncScroller = () => { if (!scroller) return; if (scroller.scrollWidth > scroller.clientWidth + 1) scroller.tabIndex = 0; else scroller.removeAttribute('tabindex'); };
+  syncScroller(); window.addEventListener('resize', syncScroller);
   function changeLanguage(lang) {
     const french = lang === 'fr';
     document.documentElement.lang = lang;
-    if (button) { button.textContent = french ? 'EN ↗' : 'FR ↗'; button.setAttribute('aria-label', french ? 'Switch to English' : 'Passer en français'); }
+    if (button) { button.textContent = french ? 'EN' : 'FR'; button.lang = french ? 'en' : 'fr'; button.setAttribute('aria-label', french ? 'EN – Switch to English' : 'FR – Passer en français'); }
+    document.querySelectorAll('[data-alt-fr]').forEach(img => { img.alt = french ? img.dataset.altFr : img.dataset.altEn; });
+    document.querySelectorAll('[data-label-fr]').forEach(el => el.setAttribute('aria-label', french ? el.dataset.labelFr : el.dataset.labelEn));
     if (field) { field.placeholder = french ? 'votre@email.fr' : 'you@example.com'; field.setAttribute('aria-label', french ? 'Votre adresse e-mail' : 'Your email address'); }
     document.title = french ? 'Alex Noli — Ingénieur mécanique & créateur de produits' : 'Alex Noli — Mechanical Engineer & Product Builder';
     const diagram = document.querySelector('.diagram-scroll');
