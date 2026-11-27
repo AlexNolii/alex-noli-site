@@ -39,3 +39,10 @@ La réflexion commerciale et le plan d'apprentissage sont conservés séparémen
 Le site contribue aux échanges qualifiés par des enseignements publiables, des fonctions déjà accessibles et des faits vérifiés. Le suivi distingue visibilité, usage, inscription confirmée et vente. Les hypothèses commerciales, budgets, informations clients et plans internes restent dans la note privée ; ils ne sont pas ajoutés aux pages publiques.
 
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
+
+## Crédits des photos (bloc Conseil)
+Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), réencodées en WebP sans métadonnées dans `assets/img/` :
+- `conseil-mecanique.webp` : Michael Orshan, https://www.pexels.com/photo/36003961/
+- `conseil-design-industriel.webp` : ROMBO, https://www.pexels.com/photo/15070776/
+- `conseil-developpement.webp` : ThisIsEngineering, https://www.pexels.com/photo/3862612/
+Ce ne sont pas des projets d'Alex Noli ; la page le dit sous le bloc.
