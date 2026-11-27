@@ -11,7 +11,7 @@
 .shell{max-width:1240px;margin:auto;padding:0 40px}
 .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;padding:56px 0 0;align-items:start}
 .sidebar{min-width:0}.sidebar-sticky{position:sticky;top:48px;padding-bottom:40px}
-.portrait{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;background:var(--accent-deep);margin:0 0 22px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-hi)}
+.portrait{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;background:#F5C842;margin:0 0 22px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-hi)}
 .sidebar h1{font-size:34px;line-height:1.1;letter-spacing:-.035em;font-weight:700;margin:0 0 8px}
 .role{font-size:15px;font-weight:600;color:var(--text);margin:0 0 16px}
 .bio{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 14px}
