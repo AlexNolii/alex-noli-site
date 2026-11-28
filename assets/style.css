@@ -112,3 +112,5 @@ html[lang=en] .title-block>[data-fr],html[lang=fr] .title-block>[data-en]{displa
 @media (forced-colors:active){.email-row button,.contact-cta,.pill,.card,.practice-card{border:1px solid CanvasText}.dot,.point{color:CanvasText}}
 .skip-link{position:absolute;left:16px;top:-80px;z-index:100;background:var(--accent-fill);color:#FFF;border:1px solid var(--accent-fill);font-weight:650;font-size:15px;padding:10px 16px;border-radius:10px}.skip-link:focus{top:12px}
 main:focus{outline:none}.diagram-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* Privacy page */
+.privacy-page main{max-width:650px;margin:9vh auto 12vh}.privacy-page h1{font-size:36px;letter-spacing:-.05em}.privacy-page h2{font-size:21px;margin-top:35px}.privacy-page p{font-size:15px;color:var(--muted);line-height:1.7}.privacy-page a{text-decoration:underline;text-decoration-color:var(--accent)}.privacy-page .back{font-size:13px;color:var(--accent)}

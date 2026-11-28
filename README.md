@@ -24,7 +24,7 @@ Les priorités P0 du rapport et une partie des P1 sont appliquées : projets en 
 - Aucun chiffre d'affaires, pilote client, collaboration industrielle ou résultat non vérifié.
 - MatricID est indiqué **en développement**.
 - Aucun nom/logo d'ancien employeur ou client, fichier CAO, modèle de cabine ou portfolio PDF n'est exposé.
-- Les dessins techniques du consulting sont **génériques** (dessinés spécifiquement pour le site), pas des projets clients.
+- Les visuels du bloc conseil sont des **photos Pexels** d'illustration (crédits ci-dessous), pas des projets clients ; le cartouche l'indique.
 - Aucune « NDA » ne peut à elle seule autoriser la transmission de travaux appartenant à des tiers.
 
 ## Newsletter et blog

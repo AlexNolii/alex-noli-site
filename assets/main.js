@@ -26,7 +26,7 @@
   };
   placeLetter();
   if (phone.addEventListener) phone.addEventListener('change', placeLetter);
-  function changeLanguage(lang) {
+  function changeLanguage(lang, remember) {
     const french = lang === 'fr';
     document.documentElement.lang = lang;
     if (button) { button.textContent = french ? 'EN' : 'FR'; button.lang = french ? 'en' : 'fr'; button.setAttribute('aria-label', french ? 'EN – Switch to English' : 'FR – Passer en français'); }
@@ -37,11 +37,16 @@
     const diagram = document.querySelector('.diagram-scroll');
     if (diagram) diagram.setAttribute('aria-label', french ? 'Démarche : des idées brouillonnes à une conception clarifiée par itérations.' : 'Design process: from rough ideas to progressively refined products.');
     if (status) status.textContent = '';
-    try { localStorage.setItem('alex-noli-lang',lang); } catch (_) {}
+    if (remember) { try { localStorage.setItem('alex-noli-lang', lang); } catch (_) {} }
   }
-  let saved='en'; try { if (localStorage.getItem('alex-noli-lang')==='fr') saved='fr'; } catch(_) {}
-  changeLanguage(saved);
-  if (button) button.addEventListener('click', () => changeLanguage(document.documentElement.lang === 'fr' ? 'en' : 'fr'));
+  // First visit: follow the browser's preferred language; afterwards, keep the visitor's own choice.
+  let saved = null; try { saved = localStorage.getItem('alex-noli-lang'); } catch (_) {}
+  if (saved !== 'fr' && saved !== 'en') {
+    const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    saved = /^fr\b/i.test(preferred) ? 'fr' : 'en';
+  }
+  changeLanguage(saved, false);
+  if (button) button.addEventListener('click', () => changeLanguage(document.documentElement.lang === 'fr' ? 'en' : 'fr', true));
   if (form) form.addEventListener('submit',event => {
     event.preventDefault();
     if (!form.reportValidity() || !consent.checked) return;
