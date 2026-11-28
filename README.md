@@ -7,7 +7,7 @@
 - **Gauche** (fixe au défilement sur grand écran) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
 - **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
 - **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
-- Palette « papier chaud, cuivre et spiruline » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond bleu-vert spiruline `#1F7466`, complémentaire de la peau et du cuivre (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil en couleurs naturelles.
+- Palette « papier chaud, cuivre et spiruline » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond bleu-vert spiruline `#1F7466`, complémentaire de la peau et du cuivre (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil au ton cuivre doux.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
@@ -43,7 +43,7 @@ Le site contribue aux échanges qualifiés par des enseignements publiables, des
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
 
 ## Crédits des photos (bloc Conseil)
-Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées en couleurs d'origine et réencodées en WebP sans métadonnées dans `assets/img/` :
+Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, réchauffées avec un ton cuivre doux (couleurs d'origine en partie conservées) et réencodées en WebP sans métadonnées dans `assets/img/` :
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
