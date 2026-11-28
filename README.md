@@ -72,4 +72,5 @@ Photos d'illustration sous licence Pexels (usage commercial autorisé, attributi
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
+- `conseil-electronique.webp` : ThisIsEngineering, https://www.pexels.com/photo/3862612/
 Ce ne sont pas des projets d'Alex Noli ; la page le dit sous le bloc.
