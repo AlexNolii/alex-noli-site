@@ -129,3 +129,5 @@ main:focus{outline:none}.diagram-scroll:focus-visible{outline:3px solid var(--ac
 .globe.is-ready .globe-toggle{opacity:1}
 .globe-toggle:hover{border-color:var(--accent-line);background:var(--accent-soft)}
 @media (max-width:820px){.travel-card{padding:22px 20px 0}.globe{margin:14px -20px 0}.travel-region{min-width:0;display:block}.globe-toggle{top:8px;right:10px;padding:4px 10px;font-size:12px}}
+/* Phones: projects first, then newsletter and articles; the design curve comes after them */
+@media (max-width:820px){.main-content>.projects{order:1}.main-content>.newsletter-mobile{order:2}.main-content>.notes{order:3}.main-content>.hero{order:4}.main-content>.consulting{order:5}.main-content>.travels{order:6}.main-content>footer{order:7}}
