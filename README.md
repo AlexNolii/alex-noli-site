@@ -1,12 +1,14 @@
 # Alex Noli — concept unifié (2026-11-26)
 
 ## Positionnement
-Mechanical Engineer · Product Builder. Ingénierie, design industriel et produits numériques indépendants. Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
+« Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
 
 ## Organisation visuelle
-- **Gauche** : portrait rond, biographie factuelle, contacts, newsletter.
-- **Droite** : schéma itératif (brouillon vers solution lisible), MatricID / Duoasis / Nymero avec leurs véritables SVG, trois disciplines du consulting illustrées par des schémas génériques, blog bilingue, dessins et lieux inspirants.
-- Palette « graphite et cuivre » (27 novembre 2026) : fond graphite chaud, texte blanc cassé, un seul accent cuivre. Portrait sur fond cuivre (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`).
+- **Gauche** (fixe au défilement sur grand écran) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
+- **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
+- **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
+- Palette « papier chaud et brique » (28 novembre 2026) : fond crème, texte brun, accent brique `#83381E` pour le texte et les boutons, terre cuite vive `#C4572F` pour les éléments décoratifs. Portrait sur fond jaune soleil (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`).
+- Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
 

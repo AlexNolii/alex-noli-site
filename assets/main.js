@@ -11,6 +11,21 @@
   const scroller = document.querySelector('.diagram-scroll');
   const syncScroller = () => { if (!scroller) return; if (scroller.scrollWidth > scroller.clientWidth + 1) scroller.tabIndex = 0; else scroller.removeAttribute('tabindex'); };
   syncScroller(); window.addEventListener('resize', syncScroller);
+  // On phones the newsletter sits after the projects; on larger screens it stays in the profile column.
+  const letter = document.getElementById('newsletter');
+  const letterHome = document.getElementById('newsletter-home');
+  const letterMobile = document.getElementById('newsletter-mobile');
+  const phone = window.matchMedia('(max-width: 820px)');
+  const placeLetter = () => {
+    if (!letter || !letterHome || !letterMobile) return;
+    const target = phone.matches ? letterMobile : letterHome;
+    if (letter.parentElement === target) return;
+    const focused = letter.contains(document.activeElement) ? document.activeElement : null;
+    target.appendChild(letter);
+    if (focused) focused.focus();
+  };
+  placeLetter();
+  if (phone.addEventListener) phone.addEventListener('change', placeLetter);
   function changeLanguage(lang) {
     const french = lang === 'fr';
     document.documentElement.lang = lang;
@@ -18,7 +33,7 @@
     document.querySelectorAll('[data-alt-fr]').forEach(img => { img.alt = french ? img.dataset.altFr : img.dataset.altEn; });
     document.querySelectorAll('[data-label-fr]').forEach(el => el.setAttribute('aria-label', french ? el.dataset.labelFr : el.dataset.labelEn));
     if (field) { field.placeholder = french ? 'votre@email.fr' : 'you@example.com'; field.setAttribute('aria-label', french ? 'Votre adresse e-mail' : 'Your email address'); }
-    document.title = french ? 'Alex Noli — Ingénieur mécanique & créateur de produits' : 'Alex Noli — Mechanical Engineer & Product Builder';
+    document.title = french ? 'Alex Noli — Conception mécanique, design & outils en ligne' : 'Alex Noli — Mechanical design, product design & online tools';
     const diagram = document.querySelector('.diagram-scroll');
     if (diagram) diagram.setAttribute('aria-label', french ? 'Démarche : des idées brouillonnes à une conception clarifiée par itérations.' : 'Design process: from rough ideas to progressively refined products.');
     if (status) status.textContent = '';
