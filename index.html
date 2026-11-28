@@ -89,6 +89,23 @@
             <p class="mini-curve-note" data-en>User needs, engineering constraints, marketing and financial viability inform every stage. Contribution varies by project.</p>
             <p class="mini-curve-note" data-fr>Usages, contraintes techniques, marketing et viabilité financière éclairent chaque étape. Mon intervention varie selon les projets.</p>
           </section>
+          <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+            <h2 id="newsletter-title"><span data-en>Get my newsletter</span><span data-fr>Recevoir ma newsletter</span></h2>
+            <p class="newsletter-desc" data-en>What I learn in design, engineering and my projects.</p>
+            <p class="newsletter-desc" data-fr>Ce que j'apprends en conception, en design et dans mes projets.</p>
+            <form id="newsletter-form" method="get" action="#">
+              <label class="sr-only" for="newsletter-email" data-en>Your email</label>
+              <label class="sr-only" for="newsletter-email" data-fr>Votre e-mail</label>
+              <div class="email-row">
+                <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+                <button type="submit"><span data-en>Request</span><span data-fr>Demander</span></button>
+              </div>
+              <label class="consent"><input type="checkbox" required id="newsletter-consent"><span data-en>I agree to receive occasional emails. I can unsubscribe anytime.</span><span data-fr>J'accepte de recevoir des e-mails occasionnels. Désinscription possible à tout moment.</span></label>
+              <p class="microcopy" data-en>Opens a prefilled email; registration is not automatic. <a href="privacy.html#en">Privacy</a>.</p>
+              <p class="microcopy" data-fr>Ouvre un e-mail prérempli ; pas d'inscription automatique. <a href="privacy.html#fr">Confidentialité</a>.</p>
+              <p id="newsletter-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </section>
         </div>
       </aside>
       <main class="main-content" id="main" tabindex="-1">
@@ -116,25 +133,7 @@
             </a>
           </div>
         </section>
-        <div class="newsletter-block">
-          <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
-            <h2 id="newsletter-title"><span data-en>Get my newsletter</span><span data-fr>Recevoir ma newsletter</span></h2>
-            <p class="newsletter-desc" data-en>What I learn in design, engineering and my projects.</p>
-            <p class="newsletter-desc" data-fr>Ce que j'apprends en conception, en design et dans mes projets.</p>
-            <form id="newsletter-form" method="get" action="#">
-              <label class="sr-only" for="newsletter-email" data-en>Your email</label>
-              <label class="sr-only" for="newsletter-email" data-fr>Votre e-mail</label>
-              <div class="email-row">
-                <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
-                <button type="submit"><span data-en>Request</span><span data-fr>Demander</span></button>
-              </div>
-              <label class="consent"><input type="checkbox" required id="newsletter-consent"><span data-en>I agree to receive occasional emails. I can unsubscribe anytime.</span><span data-fr>J'accepte de recevoir des e-mails occasionnels. Désinscription possible à tout moment.</span></label>
-              <p class="microcopy" data-en>Opens a prefilled email; registration is not automatic. <a href="privacy.html#en">Privacy</a>.</p>
-              <p class="microcopy" data-fr>Ouvre un e-mail prérempli ; pas d'inscription automatique. <a href="privacy.html#fr">Confidentialité</a>.</p>
-              <p id="newsletter-status" class="form-status" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-        </div>
+        <div class="phone-slot" id="newsletter-phone-slot"></div>
         <section class="section notes" id="notes" aria-labelledby="notes-title">
           <div class="section-heading"><div><h2 id="notes-title"><span data-en>My articles</span><span data-fr>Mes articles</span></h2></div><a class="quiet-link" href="blog/index.html" data-en>All articles <span aria-hidden="true">→</span></a><a class="quiet-link" href="blog/index.html" data-fr>Tous les articles <span aria-hidden="true">→</span></a></div>
           <div class="card articles">
@@ -144,7 +143,7 @@
           </div>
         </section>
 
-        <div class="curve-phone-slot" id="curve-phone-slot"></div>
+        <div class="phone-slot" id="curve-phone-slot"></div>
         <section class="section consulting" id="consulting" aria-labelledby="consult-title">
           <div class="section-heading"><div><p class="eyebrow" data-en>Professional practice</p><p class="eyebrow" data-fr>Activité professionnelle</p>
           <h2 id="consult-title"><span data-en>Engineering &amp; Industrial Design Consulting</span><span data-fr>Conseil en ingénierie &amp; design industriel</span></h2></div></div>

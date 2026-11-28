@@ -7,18 +7,25 @@
   const consent = document.getElementById('newsletter-consent');
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
-  // The design curve sits in the profile column on larger screens; on phones it follows the articles.
-  const curve = document.querySelector('.mini-curve-block');
-  const curveHome = curve && curve.parentElement;
-  const curvePhone = document.getElementById('curve-phone-slot');
+  // Larger screens: the design curve and the newsletter stay in the profile column, always in view.
+  // Phones: the newsletter follows the projects and the curve follows the articles.
   const phone = window.matchMedia('(max-width: 820px)');
-  const placeCurve = () => {
-    if (!curve || !curvePhone) return;
-    const target = phone.matches ? curvePhone : curveHome;
-    if (curve.parentElement !== target) target.appendChild(curve);
-  };
-  placeCurve();
-  if (phone.addEventListener) phone.addEventListener('change', placeCurve);
+  const movers = [['.mini-curve-block', 'curve-phone-slot'], ['#newsletter', 'newsletter-phone-slot']]
+    .map(([selector, slotId]) => {
+      const el = document.querySelector(selector);
+      return el && { el, home: el.parentElement, next: el.nextElementSibling, slot: document.getElementById(slotId) };
+    })
+    .filter((m) => m && m.slot);
+  const place = () => movers.forEach((m) => {
+    const target = phone.matches ? m.slot : m.home;
+    if (m.el.parentElement === target) return;
+    const focused = m.el.contains(document.activeElement) ? document.activeElement : null;
+    if (target === m.home && m.next && m.next.parentElement === m.home) m.home.insertBefore(m.el, m.next);
+    else target.appendChild(m.el);
+    if (focused) focused.focus();
+  });
+  place();
+  if (phone.addEventListener) phone.addEventListener('change', place);
   function changeLanguage(lang, remember) {
     const french = lang === 'fr';
     document.documentElement.lang = lang;

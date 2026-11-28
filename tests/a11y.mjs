@@ -88,7 +88,7 @@ for (const lang of ['en', 'fr']) {
   await context.close();
 }
 // Desktop: profile on the left, still fully in view after scrolling to the bottom (common laptop and desktop windows)
-for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 720], [1024, 700]]) {
+for (const [width, height] of [[1920, 1080], [1920, 1000], [1440, 900], [1366, 768], [1366, 650], [1280, 720], [1024, 700]]) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'fr-FR' });
   const page = await context.newPage();
   await page.goto(origin);
@@ -100,13 +100,17 @@ for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 72
     const name = side.querySelector('h1').getBoundingClientRect();
     const curve = side.querySelector('.mini-curve');
     const c = curve && curve.getBoundingClientRect();
+    const sub = side.querySelector('#newsletter button');
+    const n = sub && sub.getBoundingClientRect();
     return { left: side.getBoundingClientRect().left < main.getBoundingClientRect().left,
              inView: name.top >= 0 && name.bottom <= innerHeight, overflow: side.scrollHeight - side.clientHeight,
-             curveInView: !!c && c.top >= 0 && c.bottom <= innerHeight };
+             curveInView: !!c && c.top >= 0 && c.bottom <= innerHeight,
+             newsletterInView: !!n && n.top >= 0 && n.bottom <= innerHeight };
   });
   if (!r.left) fail(`${width}x${height}`, 'profile is not on the left');
   if (!r.inView) fail(`${width}x${height}`, 'profile leaves the screen when scrolling');
   if (!r.curveInView) fail(`${width}x${height}`, 'design curve is not visible in the profile column');
+  if (!r.newsletterInView) fail(`${width}x${height}`, 'newsletter is not visible in the profile column');
   if (r.overflow > 1) fail(`${width}x${height}`, `profile taller than the window by ${r.overflow}px`);
   await context.close();
 }
