@@ -1,7 +1,7 @@
 /* Alex Noli — warm paper & terracotta, card layout | Geist (SIL OFL 1.1, assets/fonts/Geist-OFL.txt) */
 @font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#FAF6F0;--surface:#FFFDF9;--surface-hi:#FFF6EC;--line:#ECE2D6;--line-hi:#DCCDBC;--text:#2A211B;--muted:#4A4039;--quiet:#574D44;--accent:#17554B;--accent-fill:#17554B;--accent-hover:#123F38;--accent-line:#629E94;--accent-bright:#3A8578;--accent-deep:#629E94;--control:#8F7F6E;--accent-soft:#E4EEED;--shadow:0 1px 2px rgba(74,48,28,.05),0 6px 20px rgba(74,48,28,.06);--font:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--radius:16px}
+:root{--bg:#FAF6F0;--surface:#FFFDF9;--surface-hi:#FFF6EC;--line:#ECE2D6;--line-hi:#DCCDBC;--text:#2A211B;--muted:#4A4039;--quiet:#574D44;--accent:#83381E;--accent-fill:#83381E;--accent-hover:#6B2D17;--accent-line:#B8724D;--accent-bright:#C4572F;--accent-deep:#D9875F;--control:#8F7F6E;--accent-soft:#FBEADF;--shadow:0 1px 2px rgba(74,48,28,.05),0 6px 20px rgba(74,48,28,.06);--font:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}
 .dot,.point{color:var(--accent-bright)}
 .eyebrow{font:500 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--quiet);margin:0 0 12px}
@@ -46,7 +46,7 @@
 .project-card{padding:24px;display:flex;flex-direction:column;min-height:210px;min-width:0;transition:border-color .15s,background .15s,transform .15s}
 .linked:hover{transform:translateY(-2px);background:var(--surface-hi);border-color:var(--line-hi)}
 .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:20px}.card-head img{width:44px;height:44px;object-fit:contain;border-radius:10px}
-.pill{font:500 12px/1 var(--mono);color:var(--accent);border:1px solid #B9D5D0;background:var(--accent-soft);border-radius:999px;padding:6px 10px}
+.pill{font:500 12px/1 var(--mono);color:var(--accent);border:1px solid #F0CDB9;background:var(--accent-soft);border-radius:999px;padding:6px 10px}
 .card-arrow{color:var(--quiet);font-size:18px}.linked:hover .card-arrow{color:var(--accent)}
 .project-card h3{font-size:19px;letter-spacing:-.02em;line-height:1.25;margin:0 0 8px;font-weight:650}.project-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
 .domain{margin-top:auto;padding-top:18px;font:500 13px var(--mono);color:var(--quiet)}
