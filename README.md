@@ -6,15 +6,21 @@ Le [rapport de comparaison avec Marc Lou](docs/rapport-ux-alex-noli-marc-lou-202
 
 **Direction pour la prochaine révision :** présentation simple de l'activité en conception mécanique et design, projets visibles rapidement, descriptions concrètes et abonnement directement dans la page.
 
-Les recommandations du rapport restent à mettre en œuvre. Les sections ci-dessous décrivent le concept de départ ; le rapport précise l'orientation de la prochaine révision.
+Les priorités P0 du rapport et une partie des P1 sont appliquées : projets en premier, présentation courte, ordre mobile, bloc dessins/voyages remplacé par un lien discret, profil fixe corrigé, descriptions simplifiées, choix de langue en haut. Restent à faire : une vraie inscription à la newsletter (prestataire à choisir), une section « Mes dessins » avec des œuvres réelles, et l'état exact de Duoasis et Nymero.
+
+## Audit complet — 28 novembre 2026
+
+L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique, la performance, l'accessibilité, le SEO, la visibilité dans les IA (GEO/AEO), la cybersécurité, la conformité, la crédibilité et l'automatisation. Il se termine par un plan d'action priorisé.
 
 ## Positionnement
-Mechanical Engineer · Product Builder. Ingénierie, design industriel et produits numériques indépendants. Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
+« Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
 
 ## Organisation visuelle
-- **Gauche** : portrait rond, biographie factuelle, contacts, newsletter.
-- **Droite** : schéma itératif (brouillon vers solution lisible), MatricID / Duoasis / Nymero avec leurs véritables SVG, trois disciplines du consulting illustrées par des schémas génériques, blog bilingue, dessins et lieux inspirants.
-- Palette « graphite et cuivre » (27 novembre 2026) : fond graphite chaud, texte blanc cassé, un seul accent cuivre. Portrait sur fond cuivre (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`).
+- **Gauche** (toujours visible au défilement sur ordinateur, quelle que soit la hauteur de la fenêtre ; portrait à côté du nom sur les fenêtres basses) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
+- **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
+- **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
+- Palette « papier chaud et cuivre » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond crème chaud `#F3E6D6` avec un anneau cuivre : un fond clair fait ressortir le t-shirt noir, les cheveux et la peau (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil au ton cuivre doux.
+- Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
 
@@ -22,23 +28,35 @@ Mechanical Engineer · Product Builder. Ingénierie, design industriel et produi
 - Aucun chiffre d'affaires, pilote client, collaboration industrielle ou résultat non vérifié.
 - MatricID est indiqué **en développement**.
 - Aucun nom/logo d'ancien employeur ou client, fichier CAO, modèle de cabine ou portfolio PDF n'est exposé.
-- Les dessins techniques du consulting sont **génériques** (dessinés spécifiquement pour le site), pas des projets clients.
+- Les visuels du bloc conseil sont des **photos Pexels** d'illustration (crédits ci-dessous), pas des projets clients ; le cartouche l'indique.
 - Aucune « NDA » ne peut à elle seule autoriser la transmission de travaux appartenant à des tiers.
 
 ## Newsletter et blog
 - Blog : 3 articles FR/EN + index ; les articles sont des textes de départ à relire avant publication, avec une ligne éditoriale constructive.
 - Formulaire de newsletter : **mailto de demande volontaire**, avec une seule case de consentement. Un clic ne constitue pas une inscription confirmée. **Aucune campagne automatique ni base d'abonnés n'existe dans la V1.**
 - Pour une vraie newsletter : connecter une solution opt-in / double confirmation (p. ex. Brevo), une liste de diffusion et un lien de désinscription. Transformer les nouveaux articles en **brouillons de campagne**, puis approuver avant envoi.
-- Le flux RSS et le sitemap ont un **domaine temporaire** dans les fichiers, non utilisable pour la diffusion. Avant publication, exécuter `python scripts/set_site_url.py https://DOMAINE-QUE-TU-CONTROLES` afin de remplacer `your-domain.example` et générer les canonicals. Ne pas publier les fichiers SEO sans cette étape.
+- Le flux RSS, le sitemap, `robots.txt`, `llms.txt` et la page 404 sont **générés** par `scripts/build.py` à partir des pages (voir « Génération et contrôles »).
 
 ## Publication
 1. Relire le contenu, vérifier l'identité et les droits sur tous les visuels.
-2. Choisir le domaine et exécuter le script `set_site_url.py`.
+2. Lancer `python3 scripts/build.py`, puis `npm run check` (voir ci-dessous).
 3. Publier le contenu de ce dossier dans GitHub Pages (site statique ; attention aux conditions d'utilisation si le site devient principalement commercial).
 4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
 5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
 
 **Site public :** https://alexlumii.github.io/alex-noli-site/ — accessible lors de l'audit du 28 novembre 2026.
+
+## Génération et contrôles
+
+Le site n'a ni étape de compilation ni dépendance côté visiteur. Les outils ci-dessous servent seulement à générer les fichiers SEO et à vérifier le site.
+
+- `site.config.json` : adresse publique du site, auteur et image d'aperçu. **Pour passer à un domaine personnel, modifier `site_url`, puis lancer le script.**
+- `python3 scripts/build.py` : régénère `sitemap.xml`, `feed.xml`, `robots.txt`, `llms.txt`, `404.html`, et, dans chaque page, deux blocs balisés `<!-- build:security -->` (politique de sécurité) et `<!-- build:seo -->` (URL canonique, aperçus, données structurées). Ne pas modifier ces blocs à la main. À lancer après toute modification d'un titre, d'une description, d'un article ou d'un projet.
+- `npm run images` : recrée `assets/og-image.png` (aperçu de partage) et `assets/apple-touch-icon.png`.
+- `npm install` puis `npm run check` : vérifie que les fichiers générés sont à jour, les liens, les métadonnées, les règles de sécurité, la parité EN/FR, la validité HTML, l'accessibilité (axe, AAA, en anglais et en français) et l'affichage à 320 px. Sans réseau Playwright, définir `CHROMIUM_PATH` vers un Chromium local.
+- `npm run links` : vérifie les liens externes.
+- GitHub Actions (`.github/workflows/site-checks.yml`) lance `npm run check` à chaque PR et à chaque mise à jour de `main`, et `npm run links` chaque lundi.
+- Nouvel article : ajouter la page dans `blog/`, la carte dans `blog/index.html` (la date anglaise « Month D, YYYY » sert au flux et au sitemap), puis lancer le script.
 
 ## Pilotage solo — complément du 27 novembre 2026
 
@@ -49,7 +67,7 @@ Le site contribue aux échanges qualifiés par des enseignements publiables, des
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
 
 ## Crédits des photos (bloc Conseil)
-Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, teintées graphite et cuivre et réencodées en WebP sans métadonnées dans `assets/img/` :
+Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, réchauffées avec un ton cuivre doux (couleurs d'origine en partie conservées) et réencodées en WebP sans métadonnées dans `assets/img/` :
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
