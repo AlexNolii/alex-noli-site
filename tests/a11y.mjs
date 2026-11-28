@@ -102,7 +102,8 @@ for (const [width, height] of [[1920, 1080], [1920, 1000], [1440, 900], [1366, 7
     const c = curve && curve.getBoundingClientRect();
     const sub = side.querySelector('#newsletter button');
     const n = sub && sub.getBoundingClientRect();
-    return { left: side.getBoundingClientRect().left < main.getBoundingClientRect().left,
+    const bottom = side.querySelector('.sidebar-sticky').getBoundingClientRect().bottom;
+    return { left: side.getBoundingClientRect().left < main.getBoundingClientRect().left, slack: Math.round(innerHeight - bottom),
              inView: name.top >= 0 && name.bottom <= innerHeight, overflow: side.scrollHeight - side.clientHeight,
              curveInView: !!c && c.top >= 0 && c.bottom <= innerHeight,
              newsletterInView: !!n && n.top >= 0 && n.bottom <= innerHeight };
@@ -112,6 +113,8 @@ for (const [width, height] of [[1920, 1080], [1920, 1000], [1440, 900], [1366, 7
   if (!r.curveInView) fail(`${width}x${height}`, 'design curve is not visible in the profile column');
   if (!r.newsletterInView) fail(`${width}x${height}`, 'newsletter is not visible in the profile column');
   if (r.overflow > 1) fail(`${width}x${height}`, `profile taller than the window by ${r.overflow}px`);
+  // keep a safety margin: text can wrap one line differently on another machine (GitHub's runner did)
+  else if (r.slack < 16) fail(`${width}x${height}`, `profile column fits with only ${r.slack}px to spare (need 16px)`);
   await context.close();
 }
 // Globe of countries visited: loads near the viewport, draws, and its pause button works
