@@ -5,7 +5,7 @@
 //   - the language detected from the browser and the language toggle
 //   - no horizontal scroll at 320 px (WCAG 1.4.10 reflow)
 //   - the first Tab reaches the "skip to content" link
-//   - on desktop, the profile sits on the right and stays in view down to the bottom of the page
+//   - on desktop, the profile sits on the left and stays in view down to the bottom of the page
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -87,7 +87,7 @@ for (const lang of ['en', 'fr']) {
   if (await page.evaluate(() => document.documentElement.lang) !== 'fr') fail('en /blog/', 'the language chosen on the home page is not kept on the blog');
   await context.close();
 }
-// Desktop: profile on the right, still fully in view after scrolling to the bottom (common laptop and desktop windows)
+// Desktop: profile on the left, still fully in view after scrolling to the bottom (common laptop and desktop windows)
 for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 720], [1024, 700]]) {
   const context = await browser.newContext({ viewport: { width, height }, locale: 'fr-FR' });
   const page = await context.newPage();
@@ -98,10 +98,10 @@ for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 72
     await new Promise((ok) => setTimeout(ok, 150));
     const side = document.querySelector('.sidebar'), main = document.querySelector('main');
     const name = side.querySelector('h1').getBoundingClientRect();
-    return { right: side.getBoundingClientRect().left > main.getBoundingClientRect().left,
+    return { left: side.getBoundingClientRect().left < main.getBoundingClientRect().left,
              inView: name.top >= 0 && name.bottom <= innerHeight, overflow: side.scrollHeight - side.clientHeight };
   });
-  if (!r.right) fail(`${width}x${height}`, 'profile is not on the right');
+  if (!r.left) fail(`${width}x${height}`, 'profile is not on the left');
   if (!r.inView) fail(`${width}x${height}`, 'profile leaves the screen when scrolling');
   if (r.overflow > 1) fail(`${width}x${height}`, `profile taller than the window by ${r.overflow}px`);
   await context.close();
@@ -122,4 +122,4 @@ if (failures.length) {
   console.log(`${failures.length} problem(s):\n  ` + failures.join('\n  '));
   process.exit(1);
 }
-console.log(`OK: ${pages.length} pages × EN/FR — axe WCAG A/AA/AAA, no console or CSP error, language detection, skip link, profile on the right and always in view, 320 px reflow.`);
+console.log(`OK: ${pages.length} pages × EN/FR — axe WCAG A/AA/AAA, no console or CSP error, language detection, skip link, profile on the left and always in view, 320 px reflow.`);
