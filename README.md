@@ -6,7 +6,7 @@ Le [rapport de comparaison avec Marc Lou](docs/rapport-ux-alex-noli-marc-lou-202
 
 **Direction pour la prochaine révision :** présentation simple de l'activité en conception mécanique et design, projets visibles rapidement, descriptions concrètes et abonnement directement dans la page.
 
-Les recommandations du rapport restent à mettre en œuvre. Les sections ci-dessous décrivent le concept de départ ; le rapport précise l'orientation de la prochaine révision.
+Les priorités P0 du rapport et une partie des P1 sont appliquées : projets en premier, présentation courte, ordre mobile, bloc dessins/voyages remplacé par un lien discret, profil fixe corrigé, descriptions simplifiées, choix de langue en haut. Restent à faire : une vraie inscription à la newsletter (prestataire à choisir), une section « Mes dessins » avec des œuvres réelles, et l'état exact de Duoasis et Nymero.
 
 ## Positionnement
 « Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
