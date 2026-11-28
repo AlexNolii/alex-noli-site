@@ -16,12 +16,12 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 « Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
 
 ## Organisation visuelle
-- **Gauche** (fixe au défilement sur grand écran) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
-- **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
+- **Gauche**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
+- **Droite** (toujours visible au défilement sur ordinateur, quelle que soit la hauteur de la fenêtre ; portrait à côté du nom sur les fenêtres basses) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
 - **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
 - Palette « papier chaud et cuivre » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond crème chaud `#F3E6D6` avec un anneau cuivre : un fond clair fait ressortir le t-shirt noir, les cheveux et la peau (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil au ton cuivre doux.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
-- Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
+- Mise en page en cartes inspirée de marclou.com : cartes à gauche, profil fixe à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
 
 ## Ce qui n'est pas revendiqué
