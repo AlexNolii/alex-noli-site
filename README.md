@@ -1,5 +1,13 @@
 # Alex Noli — concept unifié (2026-11-26)
 
+## Rapport UX — 28 novembre 2026
+
+Le [rapport de comparaison avec Marc Lou](docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md) documente les observations sur ordinateur et mobile, les préférences de ton exprimées, la refonte proposée du bloc dessins/voyages et les critères de vérification.
+
+**Direction pour la prochaine révision :** présentation simple de l'activité en conception mécanique et design, projets visibles rapidement, descriptions concrètes et abonnement directement dans la page.
+
+Les recommandations du rapport restent à mettre en œuvre. Les sections ci-dessous décrivent le concept de départ ; le rapport précise l'orientation de la prochaine révision.
+
 ## Positionnement
 « Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
 
@@ -32,7 +40,7 @@
 4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
 5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
 
-**Le site est une proposition prête à prévisualiser ; il n'est pas encore en ligne.**
+**Site public :** https://alexlumii.github.io/alex-noli-site/ — accessible lors de l'audit du 28 novembre 2026.
 
 ## Pilotage solo — complément du 27 novembre 2026
 
