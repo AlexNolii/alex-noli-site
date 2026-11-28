@@ -98,11 +98,15 @@ for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 72
     await new Promise((ok) => setTimeout(ok, 150));
     const side = document.querySelector('.sidebar'), main = document.querySelector('main');
     const name = side.querySelector('h1').getBoundingClientRect();
+    const curve = side.querySelector('.mini-curve');
+    const c = curve && curve.getBoundingClientRect();
     return { left: side.getBoundingClientRect().left < main.getBoundingClientRect().left,
-             inView: name.top >= 0 && name.bottom <= innerHeight, overflow: side.scrollHeight - side.clientHeight };
+             inView: name.top >= 0 && name.bottom <= innerHeight, overflow: side.scrollHeight - side.clientHeight,
+             curveInView: !!c && c.top >= 0 && c.bottom <= innerHeight };
   });
   if (!r.left) fail(`${width}x${height}`, 'profile is not on the left');
   if (!r.inView) fail(`${width}x${height}`, 'profile leaves the screen when scrolling');
+  if (!r.curveInView) fail(`${width}x${height}`, 'design curve is not visible in the profile column');
   if (r.overflow > 1) fail(`${width}x${height}`, `profile taller than the window by ${r.overflow}px`);
   await context.close();
 }

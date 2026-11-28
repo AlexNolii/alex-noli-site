@@ -7,25 +7,18 @@
   const consent = document.getElementById('newsletter-consent');
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
-  // The process diagram scrolls sideways on small screens: make it keyboard-reachable only then.
-  const scroller = document.querySelector('.diagram-scroll');
-  const syncScroller = () => { if (!scroller) return; if (scroller.scrollWidth > scroller.clientWidth + 1) scroller.tabIndex = 0; else scroller.removeAttribute('tabindex'); };
-  syncScroller(); window.addEventListener('resize', syncScroller);
-  // On phones the newsletter sits after the projects; on larger screens it stays in the profile column.
-  const letter = document.getElementById('newsletter');
-  const letterHome = document.getElementById('newsletter-home');
-  const letterMobile = document.getElementById('newsletter-mobile');
+  // The design curve sits in the profile column on larger screens; on phones it follows the articles.
+  const curve = document.querySelector('.mini-curve-block');
+  const curveHome = curve && curve.parentElement;
+  const curvePhone = document.getElementById('curve-phone-slot');
   const phone = window.matchMedia('(max-width: 820px)');
-  const placeLetter = () => {
-    if (!letter || !letterHome || !letterMobile) return;
-    const target = phone.matches ? letterMobile : letterHome;
-    if (letter.parentElement === target) return;
-    const focused = letter.contains(document.activeElement) ? document.activeElement : null;
-    target.appendChild(letter);
-    if (focused) focused.focus();
+  const placeCurve = () => {
+    if (!curve || !curvePhone) return;
+    const target = phone.matches ? curvePhone : curveHome;
+    if (curve.parentElement !== target) target.appendChild(curve);
   };
-  placeLetter();
-  if (phone.addEventListener) phone.addEventListener('change', placeLetter);
+  placeCurve();
+  if (phone.addEventListener) phone.addEventListener('change', placeCurve);
   function changeLanguage(lang, remember) {
     const french = lang === 'fr';
     document.documentElement.lang = lang;
@@ -34,8 +27,6 @@
     document.querySelectorAll('[data-label-fr]').forEach(el => el.setAttribute('aria-label', french ? el.dataset.labelFr : el.dataset.labelEn));
     if (field) { field.placeholder = french ? 'votre@email.fr' : 'you@example.com'; field.setAttribute('aria-label', french ? 'Votre adresse e-mail' : 'Your email address'); }
     document.title = french ? 'Alex Noli — Conception mécanique, design & outils en ligne' : 'Alex Noli — Mechanical design, product design & online tools';
-    const diagram = document.querySelector('.diagram-scroll');
-    if (diagram) diagram.setAttribute('aria-label', french ? 'Démarche : des idées brouillonnes à une conception clarifiée par itérations.' : 'Design process: from rough ideas to progressively refined products.');
     if (status) status.textContent = '';
     if (remember) { try { localStorage.setItem('alex-noli-lang', lang); } catch (_) {} }
   }
