@@ -14,7 +14,7 @@
 /* The whole profile column stays in view while scrolling, when the screen is tall enough to show all of it */
 @media (min-width:821px) and (min-height:820px){.sidebar{position:sticky;top:40px}}
 .profile-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.portrait{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;background:#1F7466;margin:0 0 22px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-hi)}
+.portrait{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;background:#83381E;margin:0 0 22px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line-hi)}
 .sidebar h1{font-size:34px;line-height:1.1;letter-spacing:-.035em;font-weight:700;margin:0 0 8px}
 .role{font-size:15px;font-weight:600;color:var(--text);margin:0 0 16px}
 .bio{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 14px}
