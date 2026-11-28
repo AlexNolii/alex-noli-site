@@ -106,6 +106,27 @@ for (const [width, height] of [[1920, 1000], [1440, 900], [1366, 650], [1280, 72
   if (r.overflow > 1) fail(`${width}x${height}`, `profile taller than the window by ${r.overflow}px`);
   await context.close();
 }
+// Globe of countries visited: loads near the viewport, draws, and its pause button works
+{
+  const context = await browser.newContext({ locale: 'fr-FR', viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(origin);
+  await page.evaluate(() => document.getElementById('travels').scrollIntoView({ block: 'end', behavior: 'instant' }));
+  await page.waitForFunction(() => document.querySelector('.globe').classList.contains('is-ready'), null, { timeout: 5000 }).catch(() => fail('globe', 'data not loaded'));
+  await page.waitForTimeout(300);
+  const painted = await page.evaluate(() => {
+    const c = document.querySelector('.globe canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n;
+  });
+  if (painted < 1000) fail('globe', 'canvas is empty');
+  await page.click('.globe-toggle');
+  if (!(await page.evaluate(() => document.querySelector('.globe-toggle .when-running').hidden))) fail('globe', 'pause button does not pause');
+  for (const e of errors) fail('globe', `console: ${e.slice(0, 160)}`);
+  await context.close();
+}
 // Reflow at 320 px (equivalent to 400 % zoom on a 1280 px screen)
 const narrow = await browser.newContext({ viewport: { width: 320, height: 640 } });
 for (const pg of pages) {
@@ -122,4 +143,4 @@ if (failures.length) {
   console.log(`${failures.length} problem(s):\n  ` + failures.join('\n  '));
   process.exit(1);
 }
-console.log(`OK: ${pages.length} pages × EN/FR — axe WCAG A/AA/AAA, no console or CSP error, language detection, skip link, profile on the left and always in view, 320 px reflow.`);
+console.log(`OK: ${pages.length} pages × EN/FR — axe WCAG A/AA/AAA, no console or CSP error, language detection, skip link, profile on the left and always in view, globe, 320 px reflow.`);

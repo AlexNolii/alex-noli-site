@@ -189,10 +189,31 @@
             <a class="contact-cta" href="mailto:alexandre.nicoletti@hotmail.fr?subject=Ingenierie%20et%20design%20industriel" data-fr>Discuter d'un projet <span aria-hidden="true">↗</span></a>
           </div>
         </section>
+        <section class="section travels" id="travels" aria-labelledby="travels-title">
+          <div class="card travel-card">
+            <div class="travel-text">
+              <p class="eyebrow" data-en>Outside my desk</p><p class="eyebrow" data-fr>En dehors du bureau</p>
+              <h2 id="travels-title"><span data-en>Countries I've visited</span><span data-fr>Pays visités</span></h2>
+              <p class="section-intro" data-en>Traveling and exploring different cultures give me other ways to observe objects, habits and everyday life.</p>
+              <p class="section-intro" data-fr>Voyager et découvrir d'autres cultures me donnent d'autres façons d'observer les objets, les usages et la vie quotidienne.</p>
+              <ul class="travel-list">
+                <li><span class="travel-region" data-en>Europe</span><span class="travel-region" data-fr>Europe</span><span data-en>France — Strasbourg, where I live</span><span data-fr>France — Strasbourg, où je vis</span></li>
+                <li><span class="travel-region" data-en>North America</span><span class="travel-region" data-fr>Amérique du Nord</span><span data-en>Canada — Vancouver Island, Québec</span><span data-fr>Canada — île de Vancouver, Québec</span></li>
+                <li><span class="travel-region" data-en>Africa</span><span class="travel-region" data-fr>Afrique</span><span data-en>Morocco · Egypt (Red Sea)</span><span data-fr>Maroc · Égypte (mer Rouge)</span></li>
+                <li><span class="travel-region" data-en>Asia</span><span class="travel-region" data-fr>Asie</span><span data-en>China · Thailand · Laos · Cambodia · Vietnam · Malaysia</span><span data-fr>Chine · Thaïlande · Laos · Cambodge · Vietnam · Malaisie</span></li>
+              </ul>
+            </div>
+            <div class="globe" data-src="assets/globe-points.json">
+              <canvas width="760" height="357" role="img" aria-label="Rotating globe. Countries visited, in copper: Canada, Morocco, Egypt, China, Thailand, Laos, Cambodia, Vietnam and Malaysia; home in France, Strasbourg." data-label-en="Rotating globe. Countries visited, in copper: Canada, Morocco, Egypt, China, Thailand, Laos, Cambodia, Vietnam and Malaysia; home in France, Strasbourg." data-label-fr="Globe en rotation. Pays visités, en cuivre : Canada, Maroc, Égypte, Chine, Thaïlande, Laos, Cambodge, Vietnam et Malaisie ; domicile en France, à Strasbourg."></canvas>
+              <button type="button" class="globe-toggle"><span class="when-running"><span data-en>Pause</span><span data-fr>Pause</span></span><span class="when-paused" hidden><span data-en>Rotate</span><span data-fr>Faire tourner</span></span></button>
+            </div>
+          </div>
+        </section>
         <footer><span>© <span id="year">2026</span> Alex Noli</span><span><a href="blog/index.html">Blog</a> · <a href="privacy.html" data-en>Privacy</a><a href="privacy.html" data-fr>Confidentialité</a></span></footer>
       </main>
     </div>
   </div>
   <script src="assets/main.js" defer></script>
+  <script src="assets/globe.js" defer></script>
 </body>
 </html>

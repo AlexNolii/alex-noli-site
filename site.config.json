@@ -14,5 +14,24 @@
     "locality": "Strasbourg",
     "country": "FR",
     "portrait": "assets/alex-portrait.webp"
+  },
+  "travel": {
+    "home_country": "France",
+    "home_city": {
+      "name": "Strasbourg",
+      "lat": 48.58,
+      "lon": 7.75
+    },
+    "visited": [
+      "Canada",
+      "China",
+      "Thailand",
+      "Laos",
+      "Cambodia",
+      "Vietnam",
+      "Malaysia",
+      "Morocco",
+      "Egypt"
+    ]
   }
 }
