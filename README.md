@@ -7,7 +7,7 @@
 - **Gauche** (fixe au défilement sur grand écran) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
 - **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
 - **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
-- Palette « papier chaud et jaune soleil » (28 novembre 2026), alignée sur le fond du portrait : fond crème, texte brun, jaune `#F5C842` pour les boutons (texte foncé, bordure dorée `#A87B10`) et les pastilles, or foncé `#664D05` pour les liens et petits libellés (contraste AAA). Portrait sur fond jaune soleil (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil retouchées en camaïeu doré.
+- Palette « papier chaud et jaune soleil » (28 novembre 2026), alignée sur le fond du portrait : fond crème, texte brun, jaune `#F5C842` pour les boutons (texte foncé, bordure dorée `#A87B10`) et les pastilles, or foncé `#664D05` pour les liens et petits libellés (contraste AAA). Portrait sur fond jaune soleil (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil en noir et blanc.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
@@ -43,7 +43,7 @@ Le site contribue aux échanges qualifiés par des enseignements publiables, des
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
 
 ## Crédits des photos (bloc Conseil)
-Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, teintées en camaïeu doré (assorti au portrait) et réencodées en WebP sans métadonnées dans `assets/img/` :
+Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, passées en noir et blanc (légèrement chaud) et réencodées en WebP sans métadonnées dans `assets/img/` :
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
