@@ -7,7 +7,7 @@
 - **Gauche** (fixe au défilement sur grand écran) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), newsletter.
 - **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), mes articles, puis « À propos » (schéma de démarche et bloc conseil illustré par des photos Pexels).
 - **Mobile** : profil compact, projets, newsletter (déplacée par `main.js`), articles, à propos.
-- Palette « papier chaud et jaune soleil » (28 novembre 2026), alignée sur le fond du portrait : fond crème, texte brun, jaune `#F5C842` pour les boutons (texte foncé, bordure dorée `#A87B10`) et les pastilles, or foncé `#664D05` pour les liens et petits libellés (contraste AAA). Portrait sur fond jaune soleil (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil en noir et blanc.
+- Palette « papier chaud et bleu canard » (28 novembre 2026) : fond crème, texte brun, bleu canard `#245359` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), `#2F6B73` en fond du portrait (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil en noir et blanc.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
