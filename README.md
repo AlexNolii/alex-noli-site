@@ -43,7 +43,7 @@ Le site contribue aux échanges qualifiés par des enseignements publiables, des
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
 
 ## Crédits des photos (bloc Conseil)
-Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, teintées graphite et cuivre et réencodées en WebP sans métadonnées dans `assets/img/` :
+Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, teintées en camaïeu doré (assorti au portrait) et réencodées en WebP sans métadonnées dans `assets/img/` :
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
