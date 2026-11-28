@@ -8,6 +8,10 @@ Le [rapport de comparaison avec Marc Lou](docs/rapport-ux-alex-noli-marc-lou-202
 
 Les priorités P0 du rapport et une partie des P1 sont appliquées : projets en premier, présentation courte, ordre mobile, bloc dessins/voyages remplacé par un lien discret, profil fixe corrigé, descriptions simplifiées, choix de langue en haut. Restent à faire : une vraie inscription à la newsletter (prestataire à choisir), une section « Mes dessins » avec des œuvres réelles, et l'état exact de Duoasis et Nymero.
 
+## Audit complet — 28 novembre 2026
+
+L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique, la performance, l'accessibilité, le SEO, la visibilité dans les IA (GEO/AEO), la cybersécurité, la conformité, la crédibilité et l'automatisation. Il se termine par un plan d'action priorisé.
+
 ## Positionnement
 « Je travaille dans la conception mécanique et le design. Je crée aussi des outils en ligne et je dessine. » Ton simple et factuel (voir `docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md`). Une voix constructive envers bureaux d'études, marketing, finance et équipes projet. Le dessin personnel est relié à Instagram sans revendiquer des projets tiers.
 
@@ -31,16 +35,28 @@ Les priorités P0 du rapport et une partie des P1 sont appliquées : projets en 
 - Blog : 3 articles FR/EN + index ; les articles sont des textes de départ à relire avant publication, avec une ligne éditoriale constructive.
 - Formulaire de newsletter : **mailto de demande volontaire**, avec une seule case de consentement. Un clic ne constitue pas une inscription confirmée. **Aucune campagne automatique ni base d'abonnés n'existe dans la V1.**
 - Pour une vraie newsletter : connecter une solution opt-in / double confirmation (p. ex. Brevo), une liste de diffusion et un lien de désinscription. Transformer les nouveaux articles en **brouillons de campagne**, puis approuver avant envoi.
-- Le flux RSS et le sitemap ont un **domaine temporaire** dans les fichiers, non utilisable pour la diffusion. Avant publication, exécuter `python scripts/set_site_url.py https://DOMAINE-QUE-TU-CONTROLES` afin de remplacer `your-domain.example` et générer les canonicals. Ne pas publier les fichiers SEO sans cette étape.
+- Le flux RSS, le sitemap, `robots.txt`, `llms.txt` et la page 404 sont **générés** par `scripts/build.py` à partir des pages (voir « Génération et contrôles »).
 
 ## Publication
 1. Relire le contenu, vérifier l'identité et les droits sur tous les visuels.
-2. Choisir le domaine et exécuter le script `set_site_url.py`.
+2. Lancer `python3 scripts/build.py`, puis `npm run check` (voir ci-dessous).
 3. Publier le contenu de ce dossier dans GitHub Pages (site statique ; attention aux conditions d'utilisation si le site devient principalement commercial).
 4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
 5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
 
 **Site public :** https://alexlumii.github.io/alex-noli-site/ — accessible lors de l'audit du 28 novembre 2026.
+
+## Génération et contrôles
+
+Le site n'a ni étape de compilation ni dépendance côté visiteur. Les outils ci-dessous servent seulement à générer les fichiers SEO et à vérifier le site.
+
+- `site.config.json` : adresse publique du site, auteur et image d'aperçu. **Pour passer à un domaine personnel, modifier `site_url`, puis lancer le script.**
+- `python3 scripts/build.py` : régénère `sitemap.xml`, `feed.xml`, `robots.txt`, `llms.txt`, `404.html`, et, dans chaque page, deux blocs balisés `<!-- build:security -->` (politique de sécurité) et `<!-- build:seo -->` (URL canonique, aperçus, données structurées). Ne pas modifier ces blocs à la main. À lancer après toute modification d'un titre, d'une description, d'un article ou d'un projet.
+- `npm run images` : recrée `assets/og-image.png` (aperçu de partage) et `assets/apple-touch-icon.png`.
+- `npm install` puis `npm run check` : vérifie que les fichiers générés sont à jour, les liens, les métadonnées, les règles de sécurité, la parité EN/FR, la validité HTML, l'accessibilité (axe, AAA, en anglais et en français) et l'affichage à 320 px. Sans réseau Playwright, définir `CHROMIUM_PATH` vers un Chromium local.
+- `npm run links` : vérifie les liens externes.
+- GitHub Actions (`.github/workflows/site-checks.yml`) lance `npm run check` à chaque PR et à chaque mise à jour de `main`, et `npm run links` chaque lundi.
+- Nouvel article : ajouter la page dans `blog/`, la carte dans `blog/index.html` (la date anglaise « Month D, YYYY » sert au flux et au sitemap), puis lancer le script.
 
 ## Pilotage solo — complément du 27 novembre 2026
 
