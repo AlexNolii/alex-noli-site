@@ -17,8 +17,8 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 
 ## Organisation visuelle
 - **Gauche** (toujours visible au défilement sur ordinateur, quelle que soit la hauteur de la fenêtre ; portrait à côté du nom sur les fenêtres basses) : portrait, choix de langue, présentation courte, liens utiles (dont les dessins sur Instagram), « De l'idée au produit » (version compacte de la courbe de conception, avec « Mon intervention »), puis la newsletter. Les trois restent visibles en permanence ; plus la fenêtre est basse, plus la colonne se compacte (phrases secondaires masquées d'abord).
-- **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), le bloc conseil illustré par des photos Pexels (l'offre arrive tôt), puis **« Pays visités »** : la liste des pays et un globe en points qui émerge du bas de la carte, tourne lentement (bouton pause, arrêt automatique hors écran, immobile si l'appareil demande moins d'animations) et se fait glisser.
-- **Mobile** : profil compact, projets, newsletter, courbe de conception (newsletter et courbe déplacées par `main.js`), conseil, pays visités.
+- **Droite**, dans l'ordre : mes projets (MatricID / Duoasis / Nymero), le bloc « Ingénierie & design industriel » (mon métier, photos Pexels, une phrase d'ouverture avec mes limites et le bouton « Me contacter »), puis **« Pays visités »** : la liste des pays et un globe en points qui émerge du bas de la carte, tourne lentement (bouton pause, arrêt automatique hors écran, immobile si l'appareil demande moins d'animations) et se fait glisser.
+- **Mobile** : profil compact, projets, newsletter, courbe de conception (newsletter et courbe déplacées par `main.js`), métier, pays visités.
 - Palette « papier chaud et cuivre » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond crème chaud `#F3E6D6` avec un anneau cuivre : un fond clair fait ressortir le t-shirt noir, les cheveux et la peau (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil au ton cuivre doux.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
 - Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
@@ -28,7 +28,7 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 - Aucun chiffre d'affaires, pilote client, collaboration industrielle ou résultat non vérifié.
 - MatricID est indiqué **en développement**.
 - Aucun nom/logo d'ancien employeur ou client, fichier CAO, modèle de cabine ou portfolio PDF n'est exposé.
-- Les visuels du bloc conseil sont des **photos Pexels** d'illustration (crédits ci-dessous), pas des projets clients ; le cartouche l'indique.
+- Les visuels du bloc métier sont des **photos Pexels** d'illustration (crédits ci-dessous), pas des projets clients ; le cartouche l'indique.
 - Aucune « NDA » ne peut à elle seule autoriser la transmission de travaux appartenant à des tiers.
 
 ## Newsletter et blog
@@ -67,7 +67,7 @@ Le site contribue aux échanges qualifiés par des enseignements publiables, des
 
 Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
 
-## Crédits des photos (bloc Conseil)
+## Crédits des photos (bloc Ingénierie & design industriel)
 Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, réchauffées avec un ton cuivre doux (couleurs d'origine en partie conservées) et réencodées en WebP sans métadonnées dans `assets/img/` :
 - `conseil-mecanique.webp` : Connor Lucock, https://www.pexels.com/photo/28752153/
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/

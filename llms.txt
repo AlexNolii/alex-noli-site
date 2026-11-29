@@ -3,7 +3,7 @@
 > Alex Noli works in mechanical design and product design, builds online tools (MatricID, Duoasis, Nymero) and draws. Based in Strasbourg, France. The site is in English and French.
 
 ## Main pages
-- [Home](https://alexlumii.github.io/alex-noli-site/): projects, design approach and engineering consulting
+- [Home](https://alexlumii.github.io/alex-noli-site/): projects, design approach and engineering & industrial design work
 - [Privacy](https://alexlumii.github.io/alex-noli-site/privacy.html): How this site handles personal data: no tracking, no database, no third-party analytics. Newsletter and contact requests go through your own e-mail.
 
 ## Projects

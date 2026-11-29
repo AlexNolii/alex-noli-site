@@ -360,7 +360,7 @@ def llms(home: dict, facts: dict, blog: dict, articles: list[dict], privacy: dic
         f"> {facts['summary']} Based in {AUTHOR['locality']}, France. The site is in English and French.",
         "",
         "## Main pages",
-        f"- [Home]({home['url']}): projects, {'articles, ' if articles else ''}design approach and engineering consulting",
+        f"- [Home]({home['url']}): projects, {'articles, ' if articles else ''}design approach and engineering & industrial design work",
     ]
     if articles:
         lines.append(f"- [{blog['heading']}]({blog['url']}): {blog['description']}")
