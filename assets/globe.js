@@ -12,7 +12,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const RAD = Math.PI / 180;
   const COLORS = ['#CDBFAE', '#C4572F', '#83381E']; // other land, visited, home
-  const TILT = -12 * RAD;                            // look slightly south so the tropics stay in the visible dome
+  const TILT = 0;                                    // upright: every country visited is north of the equator
   const SPEED = 6 * RAD;                             // one turn per minute
   let lat = null, lon = null, flag = null, home = null;
   let lon0 = (reduce.matches ? 50 : 20) * RAD;       // centre longitude
@@ -23,10 +23,10 @@
     const w = canvas.clientWidth;
     if (!w) return;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const narrow = w < 520;                          // phones: a taller, bigger dome
-    W = w; H = Math.round(w * (narrow ? 0.62 : 0.47));
+    const narrow = w < 520;                          // phones: the dome takes more of the width
+    W = w; R = W * (narrow ? 0.6 : 0.54); H = Math.round(R * 1.05);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    R = W * (narrow ? 0.66 : 0.56); cx = W / 2; cy = H + R * (narrow ? 0.1 : 0.18);   // centre below the bottom edge: only the upper dome shows
+    cx = W / 2; cy = H - R * 0.03;                   // the whole northern hemisphere, equator just above the bottom edge
     draw(performance.now());
   }
 
