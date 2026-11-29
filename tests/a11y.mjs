@@ -42,9 +42,6 @@ const origin = `http://127.0.0.1:${server.address().port}${basePath}`;
 const pages = [
   { path: '', toggle: true },
   { path: 'blog/', toggle: true },
-  { path: 'blog/designing-simulations-for-clearer-decisions.html', toggle: true },
-  { path: 'blog/from-mechanical-design-to-digital-products.html', toggle: true },
-  { path: 'blog/industrial-information-that-stays-useful.html', toggle: true },
   { path: 'privacy.html', toggle: false },
   { path: 'this-page-does-not-exist', toggle: false, status: 404 },
 ];

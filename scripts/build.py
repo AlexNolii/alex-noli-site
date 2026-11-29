@@ -313,7 +313,7 @@ def sitemap(entries: list[tuple[str, datetime | None]]) -> str:
 
 
 def feed(blog: dict, articles: list[dict]) -> str:
-    newest = max(a["published"] for a in articles)
+    newest = max((a["published"] for a in articles), default=None)
     out = [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -323,8 +323,9 @@ def feed(blog: dict, articles: list[dict]) -> str:
         f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>',
         f"    <description>{xml_escape(blog['description'])}</description>",
         "    <language>en</language>",
-        f"    <lastBuildDate>{format_datetime(newest)}</lastBuildDate>",
     ]
+    if newest:  # an empty feed (no article yet) stays valid without a build date
+        out.append(f"    <lastBuildDate>{format_datetime(newest)}</lastBuildDate>")
     for a in articles:
         out += [
             "    <item>",
@@ -359,13 +360,13 @@ def llms(home: dict, facts: dict, blog: dict, articles: list[dict], privacy: dic
         f"> {facts['summary']} Based in {AUTHOR['locality']}, France. The site is in English and French.",
         "",
         "## Main pages",
-        f"- [Home]({home['url']}): projects, articles, design approach and engineering consulting",
-        f"- [{blog['heading']}]({blog['url']}): {blog['description']}",
-        f"- [Privacy]({privacy['url']}): {privacy['description']}",
-        "",
-        "## Articles",
+        f"- [Home]({home['url']}): projects, {'articles, ' if articles else ''}design approach and engineering consulting",
     ]
-    lines += [f"- [{a['headline']}]({a['url']}): {a['description']}" for a in articles]
+    if articles:
+        lines.append(f"- [{blog['heading']}]({blog['url']}): {blog['description']}")
+    lines.append(f"- [Privacy]({privacy['url']}): {privacy['description']}")
+    if articles:
+        lines += ["", "## Articles"] + [f"- [{a['headline']}]({a['url']}): {a['description']}" for a in articles]
     lines += ["", "## Projects"]
     for p in facts["projects"]:
         status = f" ({p['status'].lower()})" if p["status"] else ""
@@ -376,8 +377,10 @@ def llms(home: dict, facts: dict, blog: dict, articles: list[dict], privacy: dic
     return "\n".join(lines) + "\n"
 
 
-def not_found_page() -> str:
+def not_found_page(has_articles: bool) -> str:
     p = BASE_PATH
+    en_more = f' or read the <a href="{p}blog/index.html">articles</a>' if has_articles else ""
+    fr_more = f' ou lire les <a href="{p}blog/index.html">articles</a>' if has_articles else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -394,9 +397,9 @@ def not_found_page() -> str:
 <main class="shell" id="main">
 <p class="eyebrow">404</p>
 <h1>Page not found<span class="point">.</span></h1>
-<p>This address does not exist or has moved. You can go back to the <a href="{p}">home page</a> or read the <a href="{p}blog/index.html">articles</a>.</p>
+<p>This address does not exist or has moved. You can go back to the <a href="{p}">home page</a>{en_more}.</p>
 <h2 lang="fr">Page introuvable</h2>
-<p lang="fr">Cette adresse n'existe pas ou a changé. Vous pouvez revenir à l'<a href="{p}">accueil</a> ou lire les <a href="{p}blog/index.html">articles</a>.</p>
+<p lang="fr">Cette adresse n'existe pas ou a changé. Vous pouvez revenir à l'<a href="{p}">accueil</a>{fr_more}.</p>
 </main>
 </body>
 </html>
@@ -423,8 +426,9 @@ def build() -> dict[str, str]:
          "isPartOf": {"@id": WEBSITE_ID}, "mainEntity": {"@id": PERSON_ID}},
     ]}
     blog_ld = {"@type": "Blog", "@id": f"{blog['url']}#blog", "url": blog["url"], "name": blog["heading"], "description": blog["description"],
-               "inLanguage": ["en", "fr"], "author": person_ref(), "publisher": person_ref(),
-               "blogPost": [{"@type": "BlogPosting", "headline": a["headline"], "url": a["url"], "datePublished": a["published"].date().isoformat()} for a in articles]}
+               "inLanguage": ["en", "fr"], "author": person_ref(), "publisher": person_ref()}
+    if articles:
+        blog_ld["blogPost"] = [{"@type": "BlogPosting", "headline": a["headline"], "url": a["url"], "datePublished": a["published"].date().isoformat()} for a in articles]
     privacy_ld = {"@type": "WebPage", "url": privacy["url"], "name": privacy["title"], "description": privacy["description"], "inLanguage": ["en", "fr"],
                   "isPartOf": {"@type": "WebSite", "@id": WEBSITE_ID, "url": f"{SITE}/", "name": SITE_NAME}}
 
@@ -433,7 +437,8 @@ def build() -> dict[str, str]:
         out[info["rel"]] = apply_blocks(html, security_block(), seo_block(info, prefix, ld, extra))
 
     render(home, "", home_ld)
-    render(blog, "../", blog_ld)
+    # no article yet: the blog page stays reachable but out of search results and of the sitemap
+    render(blog, "../", blog_ld, None if articles else ['<meta name="robots" content="noindex">'])
     render(privacy, "", privacy_ld)
     for a in articles:
         date = a["published"].date().isoformat()
@@ -445,12 +450,13 @@ def build() -> dict[str, str]:
             ld["alternativeHeadline"] = a["headline_fr"]
         render(a, "../", ld, [f'<meta property="article:published_time" content="{date}">', f'<meta property="article:section" content="{escape(a["category"])}">'])
 
-    out["sitemap.xml"] = sitemap([(home["url"], None), (blog["url"], max(a["published"] for a in articles))]
+    blog_entry = [(blog["url"], max(a["published"] for a in articles))] if articles else []
+    out["sitemap.xml"] = sitemap([(home["url"], None)] + blog_entry
                                  + [(a["url"], a["published"]) for a in articles] + [(privacy["url"], None)])
     out["feed.xml"] = feed(blog, articles)
     out["robots.txt"] = robots()
     out["llms.txt"] = llms(home, facts, blog, articles, privacy)
-    out["404.html"] = not_found_page()
+    out["404.html"] = not_found_page(bool(articles))
     return out
 
 

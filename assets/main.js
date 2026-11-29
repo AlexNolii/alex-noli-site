@@ -8,7 +8,7 @@
   const year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
   // Larger screens: the design curve and the newsletter stay in the profile column, always in view.
-  // Phones: the newsletter follows the projects and the curve follows the articles.
+  // Phones: the newsletter follows the projects, then the curve comes just before the consulting block.
   const phone = window.matchMedia('(max-width: 820px)');
   const movers = [['.mini-curve-block', 'curve-phone-slot'], ['#newsletter', 'newsletter-phone-slot']]
     .map(([selector, slotId]) => {
