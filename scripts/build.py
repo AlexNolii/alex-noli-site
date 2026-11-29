@@ -199,7 +199,7 @@ def home_facts() -> dict:
     bio = next(p for p in dom.find_all("p", cls="bio") if "data-en" in p.attrs).text()
     projects = []
     for card in dom.find_all(cls="project-card"):
-        desc = next((p.text() for p in card.find_all("p") if "data-en" in p.attrs), "")
+        desc = " ".join(p.text() for p in card.find_all("p") if "data-en" in p.attrs)
         pill = next((s.text() for s in card.find_all("span", cls="pill") if "data-en" in s.attrs), None)
         projects.append({"name": card.find("h3").text(), "url": card.attrs.get("href"), "description": desc, "status": pill})
     skills: list[str] = []
