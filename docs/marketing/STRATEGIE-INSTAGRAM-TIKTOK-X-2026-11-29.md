@@ -1,4 +1,4 @@
-# Alex Noli : stratégies Instagram, TikTok et X
+# Alex Nolii : stratégies Instagram, TikTok et X
 
 Date : 29 novembre 2026  
 Statut : repères éditoriaux publics. Aucun compte modifié, aucune publication programmée ou envoyée. Les formats et durées ci-dessous sont des propositions, pas des règles d’algorithme.
@@ -13,7 +13,7 @@ Document complémentaire : [Storytelling YouTube et introduction internationale]
 
 Alex dessine, peint, conçoit des objets et développe des outils numériques. Les publications montrent une transformation réelle : idée, essai, obstacle, amélioration et résultat. Le public vient pour une réalisation ou un problème intéressant, puis revient pour la façon de créer d’Alex.
 
-Signature : **Alex Noli — From sketch to something real.**  
+Signature : **Alex Nolii — From sketch to something real.**  
 Phrase récurrente : **“Let’s see if it works.”**
 
 ### Cohérence des contenus
@@ -24,7 +24,7 @@ Alterner les réalisations, les apprentissages et les créations artistiques sel
 
 ## 2. Rôle de chaque canal
 
-Ces rôles sont des choix pour Alex Noli, pas des caractéristiques exclusives des plateformes.
+Ces rôles sont des choix pour Alex Nolii, pas des caractéristiques exclusives des plateformes.
 
 | Canal | Rôle proposé | Formats de départ | Action souhaitée |
 |---|---|---|---|
@@ -42,7 +42,7 @@ Ne pas imposer un passage par YouTube pour accéder à un outil. Choisir la dest
 
 Faire voir ce qui passe de la feuille à l’objet, de l’esquisse à la peinture ou de l’idée à l’écran. La beauté du résultat et la clarté du processus se complètent.
 
-Le site personnel renvoie actuellement vers les dessins sur Instagram. Avant une éventuelle transition de ce compte vers Alex Noli, examiner son audience et ses publications ; conserver les œuvres et ne pas renommer automatiquement le compte. Ce plan ne constitue pas un audit de ses statistiques.
+Le site personnel renvoie actuellement vers les dessins sur Instagram. Avant une éventuelle transition de ce compte vers Alex Nolii, examiner son audience et ses publications ; conserver les œuvres et ne pas renommer automatiquement le compte. Ce plan ne constitue pas un audit de ses statistiques.
 
 ### Trois séries
 
@@ -191,7 +191,7 @@ X recommande officiellement une expression concise et conversationnelle, une pr�
 
 > I draw, design physical products & build digital tools. Sharing the process, the mistakes and what works.
 
-Adapter la longueur à l’interface au moment de la saisie. Les noms d’utilisateur Instagram, TikTok et X d’Alex Noli n’ont pas été confirmés dans cet audit ; ne pas inventer leur disponibilité.
+Adapter la longueur à l’interface au moment de la saisie. Les noms d’utilisateur Instagram, TikTok et X d’Alex Nolii n’ont pas été confirmés dans cet audit ; ne pas inventer leur disponibilité.
 
 - Anglais simple pour les accroches et les textes principaux.
 - Accent naturel et sous-titres relus pour les vidéos parlées.

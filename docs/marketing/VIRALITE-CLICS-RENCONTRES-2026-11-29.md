@@ -1,4 +1,4 @@
-# Alex Noli : contenus qui attirent, rencontres et collaborations
+# Alex Nolii : contenus qui attirent, rencontres et collaborations
 
 Date : 29 novembre 2026  
 Statut : propositions à tester. Aucun invité contacté, aucun contenu publié, aucune performance promise.

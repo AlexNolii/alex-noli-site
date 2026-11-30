@@ -1,4 +1,4 @@
-# Alex Noli : storytelling YouTube et introduction internationale
+# Alex Nolii : storytelling YouTube et introduction internationale
 
 Date : 29 novembre 2026  
 Statut : proposition éditoriale enregistrée à la demande d’Alexandre. Scripts à tourner et formulations à tester ; aucune vidéo publiée par cet ajout.
@@ -7,7 +7,7 @@ Statut : proposition éditoriale enregistrée à la demande d’Alexandre. Scrip
 
 ## 1. Le fil conducteur
 
-**Alex Noli, le créateur curieux qui transforme ses idées en dessins, en objets et en outils numériques… en découvrant au passage pourquoi c’était plus compliqué que prévu.**
+**Alex Nolii, le créateur curieux qui transforme ses idées en dessins, en objets et en outils numériques… en découvrant au passage pourquoi c’était plus compliqué que prévu.**
 
 Le récit relie la conception mécanique, le design, le dessin, la peinture et le développement logiciel. L’intérêt de la chaîne vient du passage d’une idée à quelque chose qui existe, des essais nécessaires et des apprentissages concrets.
 
@@ -96,7 +96,7 @@ Le montage, un silence et un regard peuvent suffire. Éviter d’ajouter une bla
 | Dessin et peinture | Le regard personnel, les recherches visuelles et les créations artistiques. |
 | MatricID, Duoasis, Nymero | Des projets pouvant fournir des épisodes, chacun autour d’une question concrète. |
 
-Les produits gardent leurs propres marques et leurs propres promesses. Alex Noli fait le lien par sa démarche de création.
+Les produits gardent leurs propres marques et leurs propres promesses. Alex Nolii fait le lien par sa démarche de création.
 
 Introduire le problème avant le nom du produit. Exemple : « Comment estimer ce qu’un jardin peut produire ? », puis présenter Duoasis quand le spectateur comprend pourquoi l’outil est construit.
 
@@ -127,7 +127,7 @@ Il s’agit de choix éditoriaux à tester, pas d’une garantie de portée inte
 
 ## 7. Signature proposée
 
-**Alex Noli — From sketch to something real.**
+**Alex Nolii — From sketch to something real.**
 
 Version française : **Du croquis à quelque chose de réel.**
 
@@ -139,7 +139,7 @@ Elle est courte, facile à prononcer et ouvre une question à laquelle la vidéo
 
 Cette proposition s’appuie sur la présentation de la chaîne, le site personnel et la documentation du dépôt consultés le 29 novembre 2026 :
 
-- [Chaîne YouTube Alex Noli](https://www.youtube.com/@AlexNolii)
+- [Chaîne YouTube Alex Nolii](https://www.youtube.com/@AlexNolii)
 - [Site personnel](https://alexlumii.github.io/alex-noli-site/)
 - [Présentation du dépôt](../../README.md)
 - [Profil GitHub](https://github.com/alexlumii)

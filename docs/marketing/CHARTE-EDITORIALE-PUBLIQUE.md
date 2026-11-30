@@ -1,8 +1,8 @@
-# Charte éditoriale publique — Alex Noli
+# Charte éditoriale publique — Alex Nolii
 
 Mise à jour : 30 novembre 2026.
 
-Cette charte décrit les engagements publics d'Alex Noli et les règles de préparation des contenus. Elle s'applique aux exemples de ce dossier. Le site présente des créations personnelles et les projets MatricID, Duoasis et Nymero, selon leur état réel.
+Cette charte décrit les engagements publics d'Alex Nolii et les règles de préparation des contenus. Elle s'applique aux exemples de ce dossier. Le site présente des créations personnelles et les projets MatricID, Duoasis et Nymero, selon leur état réel.
 
 ## Make · Show · Earn
 

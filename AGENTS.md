@@ -2,7 +2,7 @@
 
 ## Périmètre et confidentialité
 
-Ce dépôt contient le site public d'Alex Noli. Lire `README.md` et `docs/marketing/CHARTE-EDITORIALE-PUBLIQUE.md` avant de modifier des contenus éditoriaux.
+Ce dépôt contient le site public d'Alex Nolii. Lire `README.md` et `docs/marketing/CHARTE-EDITORIALE-PUBLIQUE.md` avant de modifier des contenus éditoriaux.
 
 - Considérer tout fichier ajouté ici comme public, y compris les documents Markdown, issues, commentaires et messages de commit.
 - La racine contient `.nojekyll` : la documentation peut être accessible depuis GitHub Pages même sans lien dans la navigation. Ne pas supposer qu'un dépôt rendu privé rend aussi privé un site publié.
