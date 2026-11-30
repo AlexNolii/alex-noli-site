@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexnoli.github.io/alex-noli-site/sitemap.xml
+Sitemap: https://alexnolii.github.io/alex-nolii-site/sitemap.xml

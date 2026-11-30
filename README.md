@@ -1,4 +1,10 @@
-# Alex Nolii — concept unifié (2026-11-26)
+# Alex Nolii
+
+Mechanical design, product design, online tools and drawings.
+
+[Website](https://alexnolii.github.io/alex-nolii-site/) · [YouTube](https://www.youtube.com/@AlexNolii) · [X](https://x.com/AlexNoli_) · [Instagram](https://www.instagram.com/alex.nolii/)
+
+Public name: **Alex Nolii**. The technical documentation below is in French.
 
 ## Documentation publique et ligne éditoriale
 
@@ -52,7 +58,7 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
 5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
 
-**Site public :** https://alexnoli.github.io/alex-noli-site/ (compte renommé le 30 novembre 2026).
+**Site public :** https://alexnolii.github.io/alex-nolii-site/ (compte renommé le 30 novembre 2026).
 
 ## Génération et contrôles
 
