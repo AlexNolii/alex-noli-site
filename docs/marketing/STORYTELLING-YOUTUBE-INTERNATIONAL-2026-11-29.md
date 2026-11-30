@@ -3,6 +3,8 @@
 Date : 29 novembre 2026  
 Statut : proposition éditoriale enregistrée à la demande d’Alexandre. Scripts à tourner et formulations à tester ; aucune vidéo publiée par cet ajout.
 
+> **Révision du 30 novembre 2026 — documentation publique.** Appliquer la [charte éditoriale publique](CHARTE-EDITORIALE-PUBLIQUE.md) : Make · Show · Earn, faits vérifiés, démonstrations disponibles, limites explicites et une seule suite utile. La cadence doit rester soutenable pour l'ensemble des projets ; aucun quota par plateforme ne s'additionne. Les priorités, calendriers et mesures internes restent hors de ce dépôt. Un exemple éditorial n'est pas une autorisation de publier.
+
 ## 1. Le fil conducteur
 
 **Alex Noli, le créateur curieux qui transforme ses idées en dessins, en objets et en outils numériques… en découvrant au passage pourquoi c’était plus compliqué que prévu.**
@@ -142,4 +144,5 @@ Cette proposition s’appuie sur la présentation de la chaîne, le site personn
 - [Présentation du dépôt](../../README.md)
 - [Profil GitHub](https://github.com/alexlumii)
 
-Cet ajout constitue une documentation marketing. Il ne change ni la description YouTube ni les pages publiques du site et ne déclenche aucun envoi de newsletter.
+Ce document contient des exemples publics. Il ne modifie aucun compte social et ne déclenche aucune publication ni aucun envoi de newsletter.
+

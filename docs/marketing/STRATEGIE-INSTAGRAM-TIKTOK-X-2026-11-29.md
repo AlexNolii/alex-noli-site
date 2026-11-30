@@ -1,9 +1,11 @@
 # Alex Noli : stratégies Instagram, TikTok et X
 
 Date : 29 novembre 2026  
-Statut : plan éditorial proposé pour un test de 30 jours. Aucun compte modifié, aucune publication programmée ou envoyée. Les cadences, durées et objectifs ci-dessous sont des hypothèses de travail, pas des règles d’algorithme.
+Statut : repères éditoriaux publics. Aucun compte modifié, aucune publication programmée ou envoyée. Les formats et durées ci-dessous sont des propositions, pas des règles d’algorithme.
 
 Document complémentaire : [Storytelling YouTube et introduction internationale](STORYTELLING-YOUTUBE-INTERNATIONAL-2026-11-29.md).
+
+> **Révision du 30 novembre 2026 — documentation publique.** Appliquer la [charte éditoriale publique](CHARTE-EDITORIALE-PUBLIQUE.md) : Make · Show · Earn, faits vérifiés, démonstrations disponibles, limites explicites et une seule suite utile. La cadence doit rester soutenable pour l'ensemble des projets ; aucun quota par plateforme ne s'additionne. Les priorités, calendriers et mesures internes restent hors de ce dépôt. Un exemple éditorial n'est pas une autorisation de publier.
 
 ## 1. Une histoire commune
 
@@ -14,17 +16,11 @@ Alex dessine, peint, conçoit des objets et développe des outils numériques. L
 Signature : **Alex Noli — From sketch to something real.**  
 Phrase récurrente : **“Let’s see if it works.”**
 
-### Publics à tester
+### Cohérence des contenus
 
-- Public principal de la marque : personnes curieuses de voir comment naissent des dessins, des objets et des outils, notamment créateurs, designers et makers.
-- Public secondaire : indépendants, développeurs et professionnels intéressés par la démarche de conception.
-- Les acheteurs de chaque produit constituent des publics distincts. Une audience de créateurs ne prouve pas une demande commerciale pour MatricID, Duoasis ou Nymero.
+Une publication porte sur une création ou un problème compréhensible. Les projets MatricID, Duoasis et Nymero gardent leurs propres promesses ; l'intérêt pour le parcours d'Alex ne prouve pas une demande pour chacun d'eux.
 
-### Répartition éditoriale initiale
-
-Sur dix contenus sources : quatre transformations, trois problèmes et améliorations, deux créations artistiques et un bilan de projet. Cette répartition sert à éviter que la communication commerciale efface l’art ou les réalisations.
-
-Un seul projet principal par semaine. Ne pas présenter les trois marques dans chaque publication.
+Alterner les réalisations, les apprentissages et les créations artistiques selon la matière réellement disponible. Choisir un sujet cohérent et lui laisser le temps d'être expliqué, sans multiplier les marques dans une publication.
 
 ## 2. Rôle de chaque canal
 
@@ -56,9 +52,9 @@ Le site personnel renvoie actuellement vers les dessins sur Instagram. Avant une
 
 ### Formats proposés
 
-- Deux Reels par semaine, issus des deux vidéos sources communes aux réseaux. Tester environ 20 à 45 secondes, sans allonger artificiellement.
+- Un Reel peut être adapté d'une vidéo source déjà disponible. Tester environ 20 à 45 secondes, sans allonger artificiellement.
 - Un carrousel de cinq à sept pages : résultat, problème, première piste, détail qui bloque, correction, leçon.
-- Stories deux jours par semaine : un croquis, un détail de fabrication ou une vraie question visuelle. Elles documentent le travail existant.
+- Les Stories peuvent documenter un croquis, un détail de fabrication ou une vraie question visuelle lorsque cette matière existe.
 
 ### Exemple de Reel à tourner
 
@@ -117,13 +113,13 @@ Autre exemple numérique : **“Can you understand this screen without instructi
 
 ### Recherche de sujets
 
-Partir des questions réellement rencontrées : “how to sketch a product”, “prototype mistakes”, “simple interface design”. Ce sont des pistes de recherche, pas des volumes validés.
+Partir des questions réellement rencontrées pendant la création ou les échanges. Les recherches, listes de mots-clés et choix d'acquisition détaillés restent privés.
 
 Si Creator Search Insights est disponible sur le compte, l’utiliser pour repérer les sujets recherchés et les lacunes de contenu. Vérifier ensuite que le sujet correspond à une réalisation qu’Alex peut montrer. La documentation TikTok décrit cet outil ; sa disponibilité exacte sur le compte n’a pas été vérifiée [2].
 
 ### Cadence et indicateurs
 
-Deux vidéos par semaine, adaptées des mêmes prises que les Reels. Une troisième réponse à un commentaire reste facultative et remplace un autre contenu si le budget de temps est atteint.
+Adapter une prise existante lorsqu'elle répond à une question utile sur cette plateforme. Une réponse à un commentaire remplace un autre contenu si nécessaire ; elle n'ajoute pas une obligation de publication.
 
 Suivre les données disponibles de durée moyenne de visionnage, complétion, visites du profil, abonnements et questions précises. Comparer des vidéos de longueur proche. Un commentaire demandant la suite ou un détail de fabrication est plus instructif qu’un simple emoji.
 
@@ -139,17 +135,15 @@ Un carnet public de conception : ce qui a été essayé, ce qui a changé et pou
 2. **Before / after** : une amélioration visible avec une explication courte.
 3. **What I learned** : un apprentissage issu d’un essai réel.
 
-### Cadence proposée
+### Formats possibles
 
-Trois publications par semaine :
+Choisir selon la matière disponible :
 
 - Une image ou un clip avec une observation.
 - Un avant/après avec la décision prise.
 - Un bilan court ou une question concrète.
 
-Un mini-fil de trois à cinq publications peut remplacer l’un de ces posts si plusieurs étapes sont indispensables. Aucun quota de fils longs.
-
-Prévoir quatre sessions de dix minutes par semaine pour répondre aux échanges et contribuer à des discussions sur la conception, les prototypes, l’art ou les produits numériques. Apporter un exemple ou une explication ; éviter les réponses automatiques et la prospection générique.
+Un mini-fil peut remplacer un post si plusieurs étapes sont indispensables. Les échanges se font selon la disponibilité, avec un exemple ou une explication utile. Éviter les réponses automatiques et la prospection générique.
 
 ### Exemples de textes anglais
 
@@ -184,7 +178,7 @@ Joindre une courte séquence de travail ou une étape de peinture.
 
 Réponses pertinentes, discussions avec des personnes concernées, visites vers un projet et essais attribuables quand ils sont mesurables. Distinguer les encouragements d’autres créateurs des retours de clients potentiels.
 
-X recommande officiellement une expression concise et conversationnelle, une présentation claire et des interactions avec les autres comptes [3]. Le choix de trois posts par semaine reste notre hypothèse de cadence.
+X recommande officiellement une expression concise et conversationnelle, une présentation claire et des interactions avec les autres comptes [3]. Ces conseils ne déterminent pas une cadence optimale.
 
 ## 6. Identité internationale et profils
 
@@ -211,7 +205,7 @@ Les outils d’IA peuvent aider à traduire, sous-titrer et préparer des brouil
 
 ## 7. Une production commune, des publications adaptées
 
-**Une semaine de création produit deux vidéos sources, un carrousel et trois textes.**
+**Une création peut fournir plusieurs formats possibles ; chaque déclinaison doit apporter quelque chose à son public.**
 
 Exemple : Alex réalise un petit support dessiné puis prototypé, si ce projet est effectivement lancé.
 
@@ -225,35 +219,11 @@ Conserver une vidéo source propre, sans habillage d’une plateforme. Adapter l
 
 Ne pas convertir mécaniquement chaque post X en image Instagram : montrer directement le dessin, l’objet ou l’écran dont il est question.
 
-## 8. Budget de travail et calendrier
+## 8. Une cadence soutenable
 
-Budget cible : **cinq heures par semaine pour la communication sur ces trois réseaux**, hors création du projet et hors montage d’une vidéo YouTube longue.
+La création reste la source des publications. Choisir les formats compatibles avec le temps disponible, réutiliser les prises utiles et conserver du temps pour les échanges. Chaque adaptation entre dans la charge totale de communication, tous projets et plateformes confondus.
 
-| Travail | Budget hebdomadaire |
-|---|---:|
-| Choisir le projet, ses deux angles et les plans nécessaires | 25 min |
-| Capturer les images pendant le travail | 40 min |
-| Monter les deux vidéos et adapter leurs versions | 90 min |
-| Préparer le carrousel et les trois textes | 45 min |
-| Préparer les Stories, vérifier et publier | 30 min |
-| Répondre aux échanges en quatre sessions | 40 min |
-| Relever les résultats et décider de la suite | 30 min |
-| **Total** | **300 min** |
-
-Ce budget est à mesurer dès la première semaine. Si le montage dépasse la limite, passer à une vidéo source, un carrousel et deux posts X. Aucun achat publicitaire ni nouvel abonnement nécessaire au test initial.
-
-### Semaine type
-
-| Jour indicatif | Publication |
-|---|---|
-| Lundi | X : problème ou décision du projet. |
-| Mardi | Première vidéo adaptée pour Instagram et TikTok. |
-| Mercredi | X : avant/après ; courte Story si de nouvelles images existent. |
-| Jeudi | Carrousel Instagram. |
-| Vendredi | Deuxième vidéo adaptée pour Instagram et TikTok ; X : bilan court. |
-| Week-end | Repos éditorial ou capture spontanée, sans obligation. |
-
-Les jours sont des repères d’organisation, pas des horaires supposés optimaux. Les heures seront choisies selon la disponibilité et les statistiques du compte.
+Réduire le volume si la préparation ou le suivi devient excessif. Un contenu avec un invité ou une réponse à une question peut remplacer un contenu prévu. Aucun rythme chiffré ni calendrier opérationnel n'est conservé dans ce dépôt public.
 
 ## 9. Douze idées de contenus
 
@@ -288,33 +258,13 @@ Le site personnel sert de point de repère. Ne pas présenter une demande par e-
 
 Les produits n’ont pas besoin de devenir des comptes sociaux séparés au lancement. Tester d’abord la demande réelle et la capacité à alimenter chaque compte.
 
-## 11. Test de 30 jours et décisions
+## 11. Apprendre des retours
 
-### Déroulement
+Les questions, les essais et les difficultés observées peuvent aider à améliorer une création. Distinguer une vue, un clic, une utilisation, une inscription confirmée et une vente ; une étape ne prouve pas la suivante.
 
-- **Semaine 1 :** établir le point de départ, publier deux transformations et mesurer le temps.
-- **Semaine 2 :** tester deux ouvertures différentes sur des sujets comparables. Ce n’est pas un test A/B contrôlé.
-- **Semaine 3 :** reprendre le sujet qui suscite les questions les plus pertinentes ; essayer un appel à l’action vers un projet réellement accessible.
-- **Semaine 4 :** publier un bilan concret et comparer les formats à effort comparable.
+Les définitions des métriques varient selon les plateformes. Comparer des observations de même nature et de même période ; signaler les données indisponibles et les limites des petits échantillons.
 
-### Tableau de suivi à tenir
-
-Pour chaque contenu : date, plateforme, thème, format, accroche, durée, temps de production, vues ou portée disponibles, visionnage disponible, enregistrements/partages, visites du profil, abonnements attribués, clics mesurés et conversations utiles.
-
-Relever les résultats à âge comparable, par exemple sept jours après publication. Les posts de fin de mois auront donc un bilan complet plus tard. Noter « non disponible » lorsqu’une donnée n’est pas accessible ; ne pas convertir des impressions en personnes uniques.
-
-Comparer les performances **au sein de chaque plateforme**. Les définitions de vues et les audiences diffèrent. Avec huit vidéos sources sur un mois, les conclusions restent provisoires.
-
-### Règles de décision
-
-- Beaucoup de vues, peu d’intérêt pour les projets : rendre le sujet et la promesse plus cohérents.
-- Bon visionnage, peu de visites : clarifier la présentation et proposer une suite utile.
-- Clics sans usage : examiner la page d’arrivée et l’outil.
-- Questions précises : produire une réponse ou améliorer le projet.
-- Charge excessive : réduire la cadence.
-- Un canal apporte davantage de retours pertinents par heure investie : lui donner la priorité le mois suivant.
-
-Aucun objectif arbitraire d’abonnés ou de revenu. Le premier mois doit apprendre quels sujets intéressent quel public et combien de travail leur production demande.
+Les tableaux de suivi, résultats d'acquisition, expériences commerciales et décisions de priorité restent dans un espace privé distinct. Seuls des enseignements explicitement autorisés et étayés peuvent devenir un contenu public.
 
 ## 12. Sources officielles et limites
 
@@ -328,4 +278,5 @@ Le storytelling et le site personnel ont été examinés dans la conversation pr
 
 ## Prochain livrable conseillé
 
-Choisir une réalisation personnelle réellement disponible, préparer sa liste de plans et tourner les deux premières vidéos sources. Décliner ensuite les publications selon ce document. La présente demande enregistre la stratégie sur GitHub ; elle n’autorise aucune publication sur les réseaux sociaux.
+Choisir une réalisation personnelle réellement disponible et préparer un exemple conforme à la charte. Les éventuelles publications passent par une file privée approuvée ; cette documentation seule ne déclenche aucune action externe.
+

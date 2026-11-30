@@ -7,6 +7,8 @@ Compléments :
 - [Stratégies Instagram, TikTok et X](STRATEGIE-INSTAGRAM-TIKTOK-X-2026-11-29.md)
 - [Storytelling YouTube](STORYTELLING-YOUTUBE-INTERNATIONAL-2026-11-29.md)
 
+> **Révision du 30 novembre 2026 — documentation publique.** Appliquer la [charte éditoriale publique](CHARTE-EDITORIALE-PUBLIQUE.md) : Make · Show · Earn, faits vérifiés, démonstrations disponibles, limites explicites et une seule suite utile. La cadence doit rester soutenable pour l'ensemble des projets ; aucun quota par plateforme ne s'additionne. Les priorités, calendriers et mesures internes restent hors de ce dépôt. Un exemple éditorial n'est pas une autorisation de publier.
+
 ## 1. Direction actualisée
 
 **Je crée quelque chose, puis je le confronte au regard et à l’usage d’autres personnes.**
@@ -15,7 +17,7 @@ La marque reste personnelle. La création peut inclure des échanges, des essais
 
 Les vidéos en solo restent possibles. La présence d’invités est une piste éditoriale et relationnelle, pas une condition de réussite ni une garantie de vues.
 
-Point de départ : **une rencontre par mois**, à intégrer au calendrier existant. Remplacer un sujet prévu par les contenus issus de cette rencontre au lieu d’ajouter une charge de travail.
+Une rencontre peut remplacer un sujet prévu lorsque la création et les personnes s'y prêtent. L'intégrer à la charge existante sans ajouter d'obligation de cadence.
 
 ## 2. Trois résultats distincts
 
@@ -230,19 +232,17 @@ Comparer les résultats à âge et format proches. Examiner les données disponi
 - Vues et partages sans clics : vérifier la pertinence de l’invitation.
 - Clics sans essai : examiner la page d’arrivée et le produit.
 
-## 11. Premier mois avec une rencontre
+## 11. Préparer une rencontre
 
-- Semaine 1 : choisir un projet personnel, écrire sa question et identifier quelques personnes pertinentes.
-- Semaine 2 : préparer la création et la liste de plans ; convenir d’une rencontre si quelqu’un accepte.
-- Semaine 3 : réaliser la rencontre et capter un échange principal.
-- Semaine 4 : publier, si autorisé séparément, un ou deux extraits et montrer ce qui a changé.
+Choisir une création personnelle, une question utile et une personne intéressée par l'échange. Convenir des conditions de participation et des images autorisées avant de filmer. Montrer ensuite une observation réelle ou ce qui a changé, si sa publication est autorisée.
 
-Ce calendrier remplace une partie des contenus du plan multicanal. Le temps de contact, de déplacement et de montage entre dans le budget : une rencontre proche ou à distance aide à rester dans les cinq heures hebdomadaires de communication. Si cela dépasse, réduire les autres publications.
+Le temps de préparation, de déplacement et de montage entre dans la charge totale de communication. Réduire les autres contenus si nécessaire. Le calendrier opérationnel et la liste des contacts restent privés.
 
-Prévoir aussi des échanges sans caméra. Toute rencontre n’a pas besoin de devenir un contenu.
+Prévoir aussi des échanges sans caméra. Toute rencontre n'a pas besoin de devenir un contenu.
 
 ## 12. Limites
 
 Les stratégies d’accroche, de rencontre et de partage présentées ici sont des propositions créatives personnalisées, non des résultats mesurés sur les comptes d’Alex. Elles ne garantissent ni viralité, ni invitations, ni ventes. Les références officielles sur les fonctionnalités et les conseils de base des plateformes figurent dans le document multicanal lié en tête.
 
 Ce fichier enregistre la stratégie demandée sur GitHub. Il n’envoie aucune invitation et ne publie rien sur les réseaux.
+

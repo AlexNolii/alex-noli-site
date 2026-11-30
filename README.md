@@ -1,5 +1,13 @@
 # Alex Noli — concept unifié (2026-11-26)
 
+## Documentation publique et ligne éditoriale
+
+Les [consignes pour les contributions](AGENTS.md) et la [charte éditoriale publique](docs/marketing/CHARTE-EDITORIALE-PUBLIQUE.md) encadrent les contenus du site et les exemples destinés aux réseaux. Le fil conducteur est **Make · Show · Earn** : créer, montrer un résultat réel et expliquer l'utilité, sans annoncer de succès commercial non établi.
+
+Ce dépôt est public et sa racine comporte `.nojekyll`. Les fichiers de documentation doivent être considérés comme publiables et potentiellement accessibles depuis GitHub Pages, même sans lien dans la navigation. Une modification de visibilité du dépôt ne suffit pas à rendre confidentiel un site déjà publié.
+
+Les plans d'acquisition, calendriers, budgets, mesures internes, données personnelles et files de publications approuvées restent dans un espace privé distinct, hors de ce dépôt et du contenu déployé. Les exemples ci-dessous n'autorisent ni publication sur les réseaux ni envoi de messages.
+
 ## Rapport UX — 28 novembre 2026
 
 Le [rapport de comparaison avec Marc Lou](docs/rapport-ux-alex-noli-marc-lou-2026-11-28.md) documente les observations sur ordinateur et mobile, les préférences de ton exprimées, la refonte proposée du bloc dessins/voyages et les critères de vérification.
@@ -61,11 +69,11 @@ Le site n'a ni étape de compilation ni dépendance côté visiteur. Les outils 
 
 ## Pilotage solo — complément du 27 novembre 2026
 
-La réflexion commerciale et le plan d'apprentissage sont conservés séparément dans le dossier privé `Alex_Noli/00_Strategie_PRIVE`, fichier `Strategie_Solopreneur_Alex_Noli_2026-11-27.md`. Ils complètent le concept unifié et la stratégie de communication/confidentialité V2.
+La réflexion commerciale et le plan d'apprentissage sont conservés dans un espace privé distinct, hors du dépôt et du contenu déployé. Cette documentation publique n'en contient pas les détails.
 
 Le site contribue aux échanges qualifiés par des enseignements publiables, des fonctions déjà accessibles et des faits vérifiés. Le suivi distingue visibilité, usage, inscription confirmée et vente. Les hypothèses commerciales, budgets, informations clients et plans internes restent dans la note privée ; ils ne sont pas ajoutés aux pages publiques.
 
-Cette mise à jour concerne la documentation. Elle ne publie pas le site et ne déclenche aucune newsletter.
+Cette section documente des principes. Elle ne déclenche aucune publication sur les réseaux ni aucun envoi de newsletter.
 
 ## Crédits des photos (bloc Conseil)
 Photos d'illustration sous licence Pexels (usage commercial autorisé, attribution facultative), recadrées, réchauffées avec un ton cuivre doux (couleurs d'origine en partie conservées) et réencodées en WebP sans métadonnées dans `assets/img/` :
@@ -73,3 +81,4 @@ Photos d'illustration sous licence Pexels (usage commercial autorisé, attributi
 - `conseil-design-industriel.webp` : Nestor Ovilla, https://www.pexels.com/photo/20849324/
 - `conseil-developpement.webp` : Aedrian Salazar, https://www.pexels.com/photo/7859760/
 Ce ne sont pas des projets d'Alex Noli ; la page le dit sous le bloc.
+
