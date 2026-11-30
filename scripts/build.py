@@ -38,14 +38,15 @@ IMAGE = CONFIG["share_image"]
 PERSON_ID = f"{SITE}/#person"
 WEBSITE_ID = f"{SITE}/#website"
 
-# Everything the site loads comes from its own origin: no CDN, no analytics, no third-party fonts.
+# Assets stay local. The private analytics service is loaded only after explicit consent.
+ANALYTICS_ORIGIN = "https://noli-analytics.alexdragon67.workers.dev"
 CSP = "; ".join([
     "default-src 'self'",
-    "script-src 'self'",
+    f"script-src 'self' {ANALYTICS_ORIGIN}",
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    "connect-src 'self'",
+    f"connect-src 'self' {ANALYTICS_ORIGIN}",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -248,6 +249,7 @@ def security_block() -> str:
         "<!-- build:security -->"
         f'<meta http-equiv="Content-Security-Policy" content="{CSP}">'
         '<meta name="referrer" content="strict-origin-when-cross-origin">'
+        f'<script src="{BASE_PATH}assets/analytics.js" defer></script>'
         "<!-- /build:security -->"
     )
 

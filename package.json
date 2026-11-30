@@ -6,7 +6,7 @@
     "build": "python3 scripts/build.py",
     "images": "node scripts/make_og_image.mjs",
     "globe": "node scripts/make_globe_data.mjs",
-    "check": "python3 scripts/build.py --check && python3 tests/check_site.py && html-validate index.html privacy.html 404.html blog/*.html && node tests/a11y.mjs",
+    "check": "python3 scripts/build.py --check && python3 tests/check_site.py && node --test tests/analytics-consent.mjs && html-validate index.html privacy.html 404.html blog/*.html && node tests/a11y.mjs",
     "links": "python3 tests/check_external_links.py"
   },
   "devDependencies": {

@@ -29,7 +29,7 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 - **Mobile** : profil compact, projets, newsletter, articles, courbe de conception (newsletter et courbe déplacées par `main.js`), conseil, pays visités.
 - Palette « papier chaud et cuivre » (28 novembre 2026) : fond crème, texte brun, cuivre foncé `#83381E` pour les boutons (texte blanc), liens et petits libellés (contraste AAA), terre cuite `#C4572F` pour les éléments décoratifs. Le portrait est sur fond crème chaud `#F3E6D6` avec un anneau cuivre : un fond clair fait ressortir le t-shirt noir, les cheveux et la peau (`assets/alex-portrait.webp`, l'original reste dans `alex-portrait-source.webp`). Photos du conseil au ton cuivre doux.
 - Accessibilité : contrastes de texte WCAG AAA, liens soulignés, lien d'évitement, prise en charge du contraste élevé ; vérifié avec axe-core.
-- Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), aucune ressource tierce.
+- Mise en page en cartes inspirée de marclou.com : profil fixe à gauche, cartes à droite. Police Geist hébergée sur le site (`assets/fonts`, licence SIL OFL dans `Geist-OFL.txt`), ressources visuelles locales ; la mesure d’audience facultative est chargée uniquement après accord.
 - Responsive et sans dépendances front-end ; hébergement statique possible sur GitHub Pages.
 
 ## Ce qui n'est pas revendiqué
@@ -45,6 +45,14 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 - Pour une vraie newsletter : connecter une solution opt-in / double confirmation (p. ex. Brevo), une liste de diffusion et un lien de désinscription. Transformer les nouveaux articles en **brouillons de campagne**, puis approuver avant envoi.
 - Le flux RSS, le sitemap, `robots.txt`, `llms.txt` et la page 404 sont **générés** par `scripts/build.py` à partir des pages (voir « Génération et contrôles »).
 
+## Mesure d’audience facultative
+
+`assets/analytics.js` propose un choix explicite accepter/refuser, avec retrait disponible en bas de chaque page. Le choix reste local, jusqu’à 180 jours. La préférence de langue s’applique aussi à ce panneau. Do Not Track et Global Privacy Control bloquent la mesure.
+
+Le tracker Noli est chargé seulement après accord, sur une liste de pages publiques connues. Aucun contenu de formulaire ni e-mail n’est transmis. Une demande de newsletter ouvre un mailto : elle n’est **jamais** comptée comme une inscription confirmée. Les URL inconnues (404) ne sont pas suivies.
+
+Le générateur `scripts/build.py` ajoute le script local et autorise uniquement `https://noli-analytics.alexdragon67.workers.dev` dans les directives CSP `script-src` et `connect-src`. Le tableau de bord et ses secrets restent hors de ce dépôt public. La politique de confidentialité explique les données et leur conservation.
+
 ## Publication
 1. Relire le contenu, vérifier l'identité et les droits sur tous les visuels.
 2. Lancer `python3 scripts/build.py`, puis `npm run check` (voir ci-dessous).
@@ -52,7 +60,7 @@ L'[audit de bout en bout](docs/audit-complet-2026-11-28.md) couvre la technique,
 4. Tester les liens et la langue, vérifier la politique de confidentialité et connecter la newsletter avant d'inviter des abonnés.
 5. Conserver les fichiers clients/portfolios et le planning éditorial stratégique dans des dépôts/dossiers privés séparés.
 
-**Site public :** https://alexnoli.github.io/alex-noli-site/ (compte renommé le 30 novembre 2026).
+**Site public :** https://alexnolii.github.io/alex-noli-site/ (compte renommé le 30 novembre 2026).
 
 ## Génération et contrôles
 
