@@ -1,7 +1,7 @@
 # Audit complet du site — technique, SEO, GEO/AEO, cybersécurité, crédibilité, automatisation
 
 **Date :** 28 novembre 2026.
-**Version auditée :** branche `claude/focused-cannon-f9tmdx` ([PR alexlumii/alex-noli-site#1](https://github.com/alexlumii/alex-noli-site/pull/1)). Le site en ligne (`main`) a aussi été contrôlé.
+**Version auditée :** branche `claude/focused-cannon-f9tmdx` ([PR alexnolii/alex-nolii-site#1](https://github.com/alexnolii/alex-nolii-site/pull/1)). Le site en ligne (`main`) a aussi été contrôlé.
 **Statut :** les corrections qui ne demandent aucune décision ou information de ta part sont déjà faites dans la PR (section 2). Le reste est classé par priorité en section 11.
 
 ## 1. Synthèse
@@ -84,8 +84,8 @@ Ces contrôles tournent maintenant à chaque modification (section 10). Ils ne r
 |---|---|
 | Sitemap, RSS et robots.txt vers un domaine factice (en ligne aujourd'hui) | ✅ corrigé dans la PR |
 | Pas d'URL canonique, d'image d'aperçu ni de données structurées d'articles | ✅ corrigé dans la PR |
-| `robots.txt` ignoré : sur `alexlumii.github.io/alex-noli-site`, les robots ne lisent que celui à la racine de `alexlumii.github.io`, qui n'existe pas (404) | ⚠️ réglé par un domaine personnel ; sans gravité, car tout est autorisé par défaut |
-| Indexation non vérifiée : le connecteur Search Console de cette session avait atteint sa limite mensuelle | ⚠️ à faire : ajouter la propriété `https://alexlumii.github.io/alex-noli-site/` dans Google Search Console et dans Bing Webmaster Tools, puis soumettre `sitemap.xml` |
+| `robots.txt` ignoré : sur `alexnolii.github.io/alex-nolii-site`, les robots ne lisent que celui à la racine de `alexnolii.github.io`, qui n'existe pas (404) | ⚠️ réglé par un domaine personnel ; sans gravité, car tout est autorisé par défaut |
+| Indexation non vérifiée : le connecteur Search Console de cette session avait atteint sa limite mensuelle | ⚠️ à faire : ajouter la propriété `https://alexnolii.github.io/alex-nolii-site/` dans Google Search Console et dans Bing Webmaster Tools, puis soumettre `sitemap.xml` |
 | **Une URL pour deux langues** : le français est masqué par CSS, et le titre et la description n'existent qu'en anglais. Google indexe la version anglaise ; une recherche comme « ingénieur conception mécanique Strasbourg » trouve mal le site | ❌ P1 : générer des pages `/fr/` séparées avec `hreflang` (automatisable avec le script de génération) |
 | **Contenu mince** : 3 articles de 250 à 280 mots, tous datés du 26/11/2026, sans exemple ni chiffre | ⚠️ voir section 9 |
 | **Mots-clés locaux et métier absents** : Alsace, bureau d'études, logiciels de CAO, secteurs | ⚠️ à ajouter avec le bloc « Parcours » |

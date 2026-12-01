@@ -1,7 +1,7 @@
 # Rapport UX — Alex Noli et Marc Lou
 
 **Date : 28 novembre 2026 (Europe/Paris).**  
-**Dépôt :** `alexlumii/alex-noli-site`.  
+**Dépôt :** `alexnolii/alex-nolii-site`.  
 **Statut :** audit et recommandations pour la prochaine révision. L'ajout de ce rapport ne signifie pas que les modifications de l'interface sont réalisées.
 
 ## 1. Objectif et demandes exprimées
@@ -264,9 +264,9 @@ Ces références soutiennent la méthode. Elles ne prouvent pas qu'une copie de 
 - [NN/g — principes de page d'accueil][s5].
 - [NN/g — hiérarchie visuelle][s6].
 
-[s1]: https://alexlumii.github.io/alex-noli-site/
+[s1]: https://alexnolii.github.io/alex-nolii-site/
 [s2]: https://marclou.com/
-[s3]: https://alexlumii.github.io/alex-noli-site/blog/index.html
-[s4]: https://alexlumii.github.io/alex-noli-site/blog/designing-simulations-for-clearer-decisions.html
+[s3]: https://alexnolii.github.io/alex-nolii-site/blog/index.html
+[s4]: https://alexnolii.github.io/alex-nolii-site/blog/designing-simulations-for-clearer-decisions.html
 [s5]: https://www.nngroup.com/articles/homepage-design-principles/
 [s6]: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/

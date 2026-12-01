@@ -140,9 +140,9 @@ Elle est courte, facile à prononcer et ouvre une question à laquelle la vidéo
 Cette proposition s’appuie sur la présentation de la chaîne, le site personnel et la documentation du dépôt consultés le 29 novembre 2026 :
 
 - [Chaîne YouTube Alex Nolii](https://www.youtube.com/@AlexNolii)
-- [Site personnel](https://alexlumii.github.io/alex-noli-site/)
+- [Site personnel](https://alexnolii.github.io/alex-nolii-site/)
 - [Présentation du dépôt](../../README.md)
-- [Profil GitHub](https://github.com/alexlumii)
+- [Profil GitHub](https://github.com/alexnolii)
 
 Ce document contient des exemples publics. Il ne modifie aucun compte social et ne déclenche aucune publication ni aucun envoi de newsletter.
 

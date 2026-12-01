@@ -152,3 +152,12 @@ main:focus{outline:none}.diagram-scroll:focus-visible{outline:3px solid var(--ac
 .analytics-consent{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;width:min(19rem,calc(100vw - 24px));max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--control);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;color:var(--text);font-size:14px;line-height:1.4}
 .analytics-consent[hidden]{display:none}.analytics-consent h2{font-size:17px;line-height:1.4;margin:0 0 10px}.analytics-consent p{margin:0 0 12px}.analytics-consent .analytics-consent-note{font-size:11px;color:var(--quiet)}.analytics-consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.analytics-consent-actions button{min-height:44px;background:var(--surface);border:1px solid var(--control);border-radius:8px;color:var(--text);font-size:12px;padding:10px;font-weight:600}.analytics-consent-actions button:hover{background:var(--accent-soft);border-color:var(--accent)}.analytics-consent-actions button:disabled{opacity:.55;cursor:not-allowed}.analytics-consent a,.analytics-consent-close{font-size:11px;text-decoration:underline;text-underline-offset:3px;color:var(--quiet)}.analytics-consent-close{float:right;border:0;background:transparent;padding:0;min-height:24px}.analytics-settings-wrap{margin:0;font-size:11px}.analytics-settings{border:0;background:transparent;color:var(--quiet);padding:4px 0;font-size:11px;text-decoration:underline;text-underline-offset:3px;min-height:28px}.privacy-page>.analytics-settings-wrap,.not-found-page>.analytics-settings-wrap,body>.analytics-settings-wrap{padding:10px 24px 24px;text-align:center}footer{flex-wrap:wrap}footer>.analytics-settings-wrap{flex-basis:100%}.analytics-consent a:focus-visible,.analytics-consent button:focus-visible,.analytics-settings:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:480px){.analytics-consent{max-height:calc(100dvh - 24px);padding:12px}}
+
+.footer-socials, .footer-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-socials { gap: 18px; }
+.footer-socials a { min-height: 44px; }
+.footer-socials img { border-radius: 50%; object-fit: cover; }

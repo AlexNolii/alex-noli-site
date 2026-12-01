@@ -31,7 +31,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "site.config.json").read_text(encoding="utf-8"))
 SITE = CONFIG["site_url"].rstrip("/")
-BASE_PATH = (urlparse(SITE).path.rstrip("/") or "") + "/"  # "/alex-noli-site/" on GitHub Pages, "/" on a custom domain
+BASE_PATH = (urlparse(SITE).path.rstrip("/") or "") + "/"  # "/alex-nolii-site/" on GitHub Pages, "/" on a custom domain
 SITE_NAME = CONFIG["site_name"]
 AUTHOR = CONFIG["author"]
 IMAGE = CONFIG["share_image"]

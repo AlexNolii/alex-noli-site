@@ -1,5 +1,5 @@
 {
-  "name": "alex-noli-site",
+  "name": "alex-nolii-site",
   "private": true,
   "description": "Generators and automated checks for the static site. The site itself has no build step and no front-end dependency.",
   "scripts": {

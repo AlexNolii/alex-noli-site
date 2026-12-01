@@ -7,7 +7,7 @@ const code = readFileSync(new URL('../assets/analytics.js', import.meta.url), 'u
 const KEY = 'alex-noli-analytics-consent';
 const record = (choice, days = 0) => JSON.stringify({ version: 1, choice, at: Date.now() - days * 86400000 });
 
-function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '/alex-noli-site/', lang = 'en' } = {}) {
+function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '/alex-nolii-site/', lang = 'en' } = {}) {
   const all = [];
   class Element {
     constructor(tag) { this.tag = tag; this.id = ''; this.children = []; this.attributes = {}; this.events = {}; this.dataset = {}; this.hidden = false; all.push(this); }
@@ -30,7 +30,7 @@ function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '
     setItem(key, value) { if (storageDenied) throw new Error('Storage disabled'); memory.set(key, value); },
   };
   const context = {
-    document: { currentScript: { src: 'https://alexnolii.github.io/alex-noli-site/assets/analytics.js' },
+    document: { currentScript: { src: 'https://alexnolii.github.io/alex-nolii-site/assets/analytics.js' },
       documentElement: html, head, body, getElementById(id) { return all.find((node) => node.id === id); },
       querySelector(selector) { return selector === 'footer' ? footer : null; }, createElement(tag) { return new Element(tag); } },
     window, localStorage: storage, navigator: { globalPrivacyControl: gpc, doNotTrack: dnt, language: lang },
@@ -94,7 +94,7 @@ test('saved acceptance works; expired and malformed preferences fail closed', ()
 });
 
 test('GPC, DNT and unknown paths prevent tracker load despite saved acceptance', () => {
-  for (const options of [{ gpc: true }, { dnt: '1' }, { pathname: '/alex-noli-site/private/token' }]) {
+  for (const options of [{ gpc: true }, { dnt: '1' }, { pathname: '/alex-nolii-site/private/token' }]) {
     const f = fixture({ stored: record('granted'), ...options });
     assert.equal(f.scripts().length, 0);
   }
