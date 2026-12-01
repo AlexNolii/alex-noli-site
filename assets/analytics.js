@@ -184,7 +184,7 @@
   open = !decision() && !blocked() && publicPath;
   render();
   sync();
-  if (open && typeof fetch === 'function') {
+  if (open && location.hostname === 'alexnolii.github.io' && typeof fetch === 'function') {
     fetch('https://nymero.org/privacy/display', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
       .then(async response => response.ok ? response.json() : null)
       .then(policy => {
