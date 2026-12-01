@@ -42,11 +42,11 @@ WEBSITE_ID = f"{SITE}/#website"
 ANALYTICS_ORIGIN = "https://noli-analytics.alexdragon67.workers.dev"
 CSP = "; ".join([
     "default-src 'self'",
-    f"script-src 'self' {ANALYTICS_ORIGIN}",
+    f"script-src 'self' {ANALYTICS_ORIGIN} https://static.cloudflareinsights.com",
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    f"connect-src 'self' {ANALYTICS_ORIGIN}",
+    f"connect-src 'self' {ANALYTICS_ORIGIN} https://nymero.org/privacy/display https://cloudflareinsights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

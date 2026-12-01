@@ -16,12 +16,14 @@
   const publicPath = paths.some((path) => new URL(path, root).pathname === location.pathname);
   let memory = null;
   let loading = false;
+  let cloudflareLoaded = false;
   let open = false;
+  let interacted = false;
   let lastFocus = null;
 
   const text = {
-    en: { title: 'Help improve this site?', description: 'With your permission, Noli Analytics measures page visits and where they come from. No advertising or cross-site tracking.', accept: 'Accept', reject: 'Refuse', withdraw: 'Withdraw consent', settings: 'Analytics choices', privacy: 'Privacy', blocked: 'Your browser privacy preference disables analytics.', close: 'Close', saved: 'Your choice is saved for up to 6 months. You can change it at any time.' },
-    fr: { title: 'Aider à améliorer ce site ?', description: 'Avec votre accord, Noli Analytics mesure les pages consultées et leur provenance. Sans publicité ni suivi entre les sites.', accept: 'Accepter', reject: 'Refuser', withdraw: 'Retirer mon accord', settings: 'Choix de mesure d’audience', privacy: 'Confidentialité', blocked: 'Votre préférence de confidentialité du navigateur désactive la mesure.', close: 'Fermer', saved: 'Votre choix est conservé jusqu’à 6 mois. Vous pouvez le modifier à tout moment.' },
+    en: { title: 'Audience measurement', description: 'Allow Cloudflare and Noli Analytics to measure visits, performance and traffic sources?', accept: 'Accept', reject: 'Refuse', withdraw: 'Withdraw consent', settings: 'Analytics choices', privacy: 'Privacy', blocked: 'Your browser privacy preference disables analytics.', close: 'Close', saved: 'Your choice is saved for up to 6 months. You can change it at any time.' },
+    fr: { title: 'Mesure d’audience', description: 'Autoriser Cloudflare et Noli Analytics à mesurer les visites, les performances et la provenance du trafic ?', accept: 'Accepter', reject: 'Refuser', withdraw: 'Retirer mon accord', settings: 'Choix de mesure d’audience', privacy: 'Confidentialité', blocked: 'Votre préférence de confidentialité du navigateur désactive la mesure.', close: 'Fermer', saved: 'Votre choix est conservé jusqu’à 6 mois. Vous pouvez le modifier à tout moment.' },
   };
 
   function language() {
@@ -50,7 +52,27 @@
 
   function allowed() { return publicPath && decision() === 'granted' && !blocked(); }
 
+  function syncCloudflare() {
+    let choice = memory;
+    if (!valid(choice)) {
+      try { choice = JSON.parse(localStorage.getItem(KEY)); } catch { choice = null; }
+    }
+    const enabled = location.hostname === 'alexnolii.github.io' && allowed() &&
+      valid(choice) && choice.cloudflare === true;
+    if (cloudflareLoaded && !enabled) { location.reload(); return; }
+    if (!enabled || cloudflareLoaded) return;
+    cloudflareLoaded = true;
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    script.dataset.cfBeacon = JSON.stringify({ token: '1f2291dfa24d4f73bc91be88cb34e158', spa: false });
+    script.referrerPolicy = 'origin';
+    script.onerror = () => { cloudflareLoaded = false; script.remove(); };
+    document.head.appendChild(script);
+  }
+
   function sync() {
+    syncCloudflare();
     if (!allowed()) {
       window.noli?.revoke();
       return;
@@ -115,6 +137,7 @@
     panel.lang = language();
     heading.textContent = words.title;
     description.textContent = words.description;
+    status.hidden = !blocked() && !decision();
     status.textContent = blocked() ? words.blocked : words.saved;
     reject.textContent = decision() === 'granted' ? words.withdraw : words.reject;
     accept.textContent = words.accept;
@@ -128,7 +151,8 @@
   }
 
   function choose(choice) {
-    memory = { version: VERSION, choice, at: Date.now() };
+    interacted = true;
+    memory = { version: VERSION, choice, cloudflare: choice === 'granted', at: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* Essential preference; no tracking fallback. */ }
     open = false;
     sync();
@@ -137,6 +161,7 @@
   }
 
   settings.addEventListener('click', () => {
+    interacted = true;
     lastFocus = settings;
     open = !open;
     render();
@@ -159,4 +184,13 @@
   open = !decision() && !blocked() && publicPath;
   render();
   sync();
+  if (open && typeof fetch === 'function') {
+    fetch('https://nymero.org/privacy/display', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
+      .then(async response => response.ok ? response.json() : null)
+      .then(policy => {
+        if (policy?.prompt !== false || interacted || panel.contains(document.activeElement)) return;
+        open = false;
+        render();
+      }).catch(() => {});
+  }
 })();
