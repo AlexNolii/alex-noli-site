@@ -6,7 +6,15 @@
     <atom:link href="https://alexnolii.github.io/alex-nolii-site/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Public notes on engineering, industrial design and building digital products</description>
     <language>en</language>
-    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>SASU or micro-BNC: what would I actually gain?</title>
+      <link>https://alexnolii.github.io/alex-nolii-site/blog/sasu-ou-micro-bnc.html</link>
+      <description>On €10,000 in receipts, what changes if a project costs me €2,000 or €5,000 to run? I compare expenses, paperwork and VAT under French rules.</description>
+      <category>Building solo in France</category>
+      <guid isPermaLink="true">https://alexnolii.github.io/alex-nolii-site/blog/sasu-ou-micro-bnc.html</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
     <item>
       <title>Making industrial information useful throughout a machine’s life</title>
       <link>https://alexnolii.github.io/alex-nolii-site/blog/industrial-information-that-stays-useful.html</link>

@@ -10,6 +10,7 @@
   const privacyURL = new URL('privacy.html', root).href;
   // Only public, known pages. Unknown 404 URLs can contain private tokens or email addresses.
   const paths = ['', 'index.html', 'privacy.html', 'blog/', 'blog/index.html',
+    'blog/sasu-ou-micro-bnc.html',
     'blog/designing-simulations-for-clearer-decisions.html',
     'blog/from-mechanical-design-to-digital-products.html',
     'blog/industrial-information-that-stays-useful.html'];
