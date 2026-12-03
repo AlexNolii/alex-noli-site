@@ -8,6 +8,7 @@
 - [Privacy](https://alexnolii.com/privacy.html): How this site handles personal data, optional audience measurement with consent, language preferences, and newsletter requests through your own email.
 
 ## Articles
+- [Which account would I use to sell abroad from France?](https://alexnolii.com/blog/banque-vendre-international-depuis-france.html): I compared Bourso Business, Revolut Pro, Indy and Wise to see what I’d pay before my first sale and how much I’d keep from a customer paying in dollars.
 - [SASU or micro-BNC: is it worth setting up a company?](https://alexnolii.com/blog/sasu-ou-micro-bnc.html): How much do I keep, how much time does it take, and who deals with VAT?
 - [Making industrial information useful throughout a machine’s life](https://alexnolii.com/blog/industrial-information-that-stays-useful.html): A reflection on how documentation, traceability and collaboration support industrial equipment over time.
 - [What mechanical design taught me about building digital products](https://alexnolii.com/blog/from-mechanical-design-to-digital-products.html): The habits I bring from mechanical design to software: listening, collaborating, testing and balancing technical, user and business needs.
