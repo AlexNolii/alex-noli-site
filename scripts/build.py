@@ -387,7 +387,7 @@ def not_found_page() -> str:
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FAF6F0">
 <title>Page not found · Page introuvable — {escape(SITE_NAME)}</title>
-<link rel="icon" type="image/svg+xml" href="{p}assets/favicon.svg">
+<link rel="icon" type="image/png" href="{p}assets/favicon-portrait.png">
 <link rel="stylesheet" href="{p}assets/style.css">
 </head>
 <body class="privacy-page">
