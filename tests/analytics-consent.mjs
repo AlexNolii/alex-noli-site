@@ -55,6 +55,9 @@ function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '
 
 test('no tracker before consent; refusal is stored and never loads it', () => {
   const f = fixture();
+  assert.equal(f.panel.hidden, true);
+  assert.equal(f.memory.has(KEY), false);
+  f.click(f.settings);
   assert.equal(f.panel.hidden, false);
   assert.equal(f.scripts().length, 0);
   f.click(f.controls.children[0]);
@@ -65,8 +68,9 @@ test('no tracker before consent; refusal is stored and never loads it', () => {
 
 test('the custom domain applies the privacy policy and loads both trackers only after consent', () => {
   const f = fixture({ hostname: 'alexnolii.com', pathname: '/blog/index.html' });
-  assert.deepEqual(f.policyRequests, ['https://nymero.org/privacy/display']);
+  assert.deepEqual(f.policyRequests, []);
   assert.equal(f.scripts().length, 0);
+  f.click(f.settings);
   f.click(f.controls.children[1]);
   assert.deepEqual(f.scripts().map((script) => script.src).sort(), [
     'https://noli-analytics.alexdragon67.workers.dev/tracker.js',
@@ -76,6 +80,7 @@ test('the custom domain applies the privacy policy and loads both trackers only 
 
 test('acceptance loads exactly one tracker and grant follows its load', () => {
   const f = fixture();
+  f.click(f.settings);
   f.click(f.controls.children[1]);
   assert.equal(f.scripts().length, 1);
   assert.equal(f.scripts()[0].src, 'https://noli-analytics.alexdragon67.workers.dev/tracker.js');
@@ -92,6 +97,7 @@ test('acceptance loads exactly one tracker and grant follows its load', () => {
 
 test('withdrawal during download prevents late grant', () => {
   const f = fixture();
+  f.click(f.settings);
   f.click(f.controls.children[1]);
   f.click(f.settings);
   f.click(f.controls.children[0]);
@@ -121,6 +127,7 @@ test('cross-tab refusal revokes and local choice still works with denied storage
   assert.equal(f.counts().revokes, 1);
   const local = fixture({ storageDenied: true, lang: 'fr' });
   assert.equal(local.controls.children[1].textContent, 'Accepter');
+  local.click(local.settings);
   local.click(local.controls.children[1]);
   local.loaded();
   assert.equal(local.counts().grants, 1);

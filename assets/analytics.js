@@ -20,7 +20,6 @@
   let loading = false;
   let cloudflareLoaded = false;
   let open = false;
-  let interacted = false;
   let lastFocus = null;
 
   const text = {
@@ -153,7 +152,6 @@
   }
 
   function choose(choice) {
-    interacted = true;
     memory = { version: VERSION, choice, cloudflare: choice === 'granted', at: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* Essential preference; no tracking fallback. */ }
     open = false;
@@ -163,7 +161,6 @@
   }
 
   settings.addEventListener('click', () => {
-    interacted = true;
     lastFocus = settings;
     open = !open;
     render();
@@ -183,16 +180,6 @@
   });
   for (const event of ['focus', 'pageshow']) window.addEventListener(event, () => { sync(); render(); });
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-  open = !decision() && !blocked() && publicPath;
   render();
   sync();
-  if (open && productionHost && typeof fetch === 'function') {
-    fetch('https://nymero.org/privacy/display', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
-      .then(async response => response.ok ? response.json() : null)
-      .then(policy => {
-        if (policy?.prompt !== false || interacted || panel.contains(document.activeElement)) return;
-        open = false;
-        render();
-      }).catch(() => {});
-  }
 })();
