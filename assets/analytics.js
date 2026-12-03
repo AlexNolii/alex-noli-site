@@ -4,6 +4,7 @@
   const VERSION = 1;
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
   const COLLECTOR = 'https://noli-analytics.alexdragon67.workers.dev';
+  const productionHost = location.hostname === 'alexnolii.com';
   const ownScript = document.currentScript;
   if (!ownScript) return;
   const root = new URL('../', ownScript.src);
@@ -58,7 +59,7 @@
     if (!valid(choice)) {
       try { choice = JSON.parse(localStorage.getItem(KEY)); } catch { choice = null; }
     }
-    const enabled = location.hostname === 'alexnolii.github.io' && allowed() &&
+    const enabled = productionHost && allowed() &&
       valid(choice) && choice.cloudflare === true;
     if (cloudflareLoaded && !enabled) { location.reload(); return; }
     if (!enabled || cloudflareLoaded) return;
@@ -185,7 +186,7 @@
   open = !decision() && !blocked() && publicPath;
   render();
   sync();
-  if (open && location.hostname === 'alexnolii.github.io' && typeof fetch === 'function') {
+  if (open && productionHost && typeof fetch === 'function') {
     fetch('https://nymero.org/privacy/display', { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' })
       .then(async response => response.ok ? response.json() : null)
       .then(policy => {

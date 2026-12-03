@@ -7,7 +7,7 @@ const code = readFileSync(new URL('../assets/analytics.js', import.meta.url), 'u
 const KEY = 'alex-noli-analytics-consent';
 const record = (choice, days = 0) => JSON.stringify({ version: 1, choice, at: Date.now() - days * 86400000 });
 
-function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '/alex-nolii-site/', lang = 'en' } = {}) {
+function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '/', hostname = 'localhost', lang = 'en' } = {}) {
   const all = [];
   class Element {
     constructor(tag) { this.tag = tag; this.id = ''; this.children = []; this.attributes = {}; this.events = {}; this.dataset = {}; this.hidden = false; all.push(this); }
@@ -29,12 +29,14 @@ function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '
     getItem(key) { if (storageDenied) throw new Error('Storage disabled'); return memory.get(key) ?? null; },
     setItem(key, value) { if (storageDenied) throw new Error('Storage disabled'); memory.set(key, value); },
   };
+  const policyRequests = [];
   const context = {
-    document: { currentScript: { src: 'https://alexnolii.github.io/alex-nolii-site/assets/analytics.js' },
+    fetch(url) { policyRequests.push(url); return Promise.resolve({ ok: false }); },
+    document: { currentScript: { src: `https://${hostname}/assets/analytics.js` },
       documentElement: html, head, body, getElementById(id) { return all.find((node) => node.id === id); },
       querySelector(selector) { return selector === 'footer' ? footer : null; }, createElement(tag) { return new Element(tag); } },
     window, localStorage: storage, navigator: { globalPrivacyControl: gpc, doNotTrack: dnt, language: lang },
-    location: { pathname }, URL, Date, Number, JSON, MutationObserver: class { observe() {} },
+    location: { hostname, pathname }, URL, Date, Number, JSON, MutationObserver: class { observe() {} },
   };
   vm.runInNewContext(code, context);
   const panel = all.find((node) => node.id === 'analytics-consent');
@@ -44,7 +46,7 @@ function fixture({ stored, gpc = false, dnt, storageDenied = false, pathname = '
   let grants = 0;
   let revokes = 0;
   return {
-    window, memory, panel, controls, settings, click,
+    window, memory, panel, controls, settings, click, policyRequests,
     scripts: () => head.children.filter((node) => node.tag === 'script' && !node.removed),
     loaded() { window.noli = { grant() { grants += 1; }, revoke() { revokes += 1; } }; head.children.at(-1).onload(); },
     counts: () => ({ grants, revokes }),
@@ -59,6 +61,17 @@ test('no tracker before consent; refusal is stored and never loads it', () => {
   assert.equal(f.panel.hidden, true);
   assert.equal(JSON.parse(f.memory.get(KEY)).choice, 'denied');
   assert.equal(f.scripts().length, 0);
+});
+
+test('the custom domain applies the privacy policy and loads both trackers only after consent', () => {
+  const f = fixture({ hostname: 'alexnolii.com', pathname: '/blog/index.html' });
+  assert.deepEqual(f.policyRequests, ['https://nymero.org/privacy/display']);
+  assert.equal(f.scripts().length, 0);
+  f.click(f.controls.children[1]);
+  assert.deepEqual(f.scripts().map((script) => script.src).sort(), [
+    'https://noli-analytics.alexdragon67.workers.dev/tracker.js',
+    'https://static.cloudflareinsights.com/beacon.min.js',
+  ]);
 });
 
 test('acceptance loads exactly one tracker and grant follows its load', () => {
@@ -94,7 +107,7 @@ test('saved acceptance works; expired and malformed preferences fail closed', ()
 });
 
 test('GPC, DNT and unknown paths prevent tracker load despite saved acceptance', () => {
-  for (const options of [{ gpc: true }, { dnt: '1' }, { pathname: '/alex-nolii-site/private/token' }]) {
+  for (const options of [{ gpc: true }, { dnt: '1' }, { pathname: '/private/token' }]) {
     const f = fixture({ stored: record('granted'), ...options });
     assert.equal(f.scripts().length, 0);
   }

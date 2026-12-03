@@ -344,8 +344,6 @@ def feed(blog: dict, articles: list[dict]) -> str:
 
 def robots() -> str:
     return (
-        "# On a GitHub Pages project site, crawlers only read robots.txt at the domain root,\n"
-        "# so this file takes effect once the site has its own domain (site_url in site.config.json).\n"
         "User-agent: *\n"
         "Allow: /\n"
         "\n"
