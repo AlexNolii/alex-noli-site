@@ -66,10 +66,13 @@ test('no tracker before consent; refusal is stored and never loads it', () => {
   assert.equal(f.scripts().length, 0);
 });
 
-test('the custom domain applies the privacy policy and loads both trackers only after consent', () => {
+test('the custom domain measures public visits immediately and enables Noli only on acceptance', () => {
   const f = fixture({ hostname: 'alexnolii.com', pathname: '/blog/index.html' });
   assert.deepEqual(f.policyRequests, []);
-  assert.equal(f.scripts().length, 0);
+  assert.deepEqual(f.scripts().map(s => s.src), ['https://static.cloudflareinsights.com/beacon.min.js']);
+  for (const options of [{gpc: true}, {dnt: '1'}, {stored: record('denied')}, {pathname: '/private/token'}]) {
+    assert.equal(fixture({hostname: 'alexnolii.com', ...options}).scripts().length, 0);
+  }
   f.click(f.settings);
   f.click(f.controls.children[1]);
   assert.deepEqual(f.scripts().map((script) => script.src).sort(), [

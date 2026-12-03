@@ -24,8 +24,8 @@
   let lastFocus = null;
 
   const text = {
-    en: { title: 'Audience measurement', description: 'Allow Cloudflare and Noli Analytics to measure visits, performance and traffic sources?', accept: 'Accept', reject: 'Refuse', withdraw: 'Withdraw consent', settings: 'Analytics choices', privacy: 'Privacy', blocked: 'Your browser privacy preference disables analytics.', close: 'Close', saved: 'Your choice is saved for up to 6 months. You can change it at any time.' },
-    fr: { title: 'Mesure d’audience', description: 'Autoriser Cloudflare et Noli Analytics à mesurer les visites, les performances et la provenance du trafic ?', accept: 'Accepter', reject: 'Refuser', withdraw: 'Retirer mon accord', settings: 'Choix de mesure d’audience', privacy: 'Confidentialité', blocked: 'Votre préférence de confidentialité du navigateur désactive la mesure.', close: 'Fermer', saved: 'Votre choix est conservé jusqu’à 6 mois. Vous pouvez le modifier à tout moment.' },
+    en: { title: 'Audience measurement', description: 'Cloudflare measures public page views without cookies. Allow Noli Analytics as well, or refuse both?', accept: 'Accept', reject: 'Refuse', withdraw: 'Withdraw consent', settings: 'Analytics choices', privacy: 'Privacy', blocked: 'Your browser privacy preference disables analytics.', close: 'Close', saved: 'Your choice is saved for up to 6 months. You can change it at any time.' },
+    fr: { title: 'Mesure d’audience', description: 'Cloudflare compte les visites publiques sans cookie. Autoriser aussi Noli Analytics ou refuser les deux mesures ?', accept: 'Accepter', reject: 'Refuser', withdraw: 'Retirer mon accord', settings: 'Choix de mesure d’audience', privacy: 'Confidentialité', blocked: 'Votre préférence de confidentialité du navigateur désactive la mesure.', close: 'Fermer', saved: 'Votre choix est conservé jusqu’à 6 mois. Vous pouvez le modifier à tout moment.' },
   };
 
   function language() {
@@ -55,12 +55,7 @@
   function allowed() { return publicPath && decision() === 'granted' && !blocked(); }
 
   function syncCloudflare() {
-    let choice = memory;
-    if (!valid(choice)) {
-      try { choice = JSON.parse(localStorage.getItem(KEY)); } catch { choice = null; }
-    }
-    const enabled = productionHost && allowed() &&
-      valid(choice) && choice.cloudflare === true;
+    const enabled = productionHost && publicPath && !blocked() && decision() !== 'denied';
     if (cloudflareLoaded && !enabled) { location.reload(); return; }
     if (!enabled || cloudflareLoaded) return;
     cloudflareLoaded = true;
@@ -153,7 +148,7 @@
   }
 
   function choose(choice) {
-    memory = { version: VERSION, choice, cloudflare: choice === 'granted', at: Date.now() };
+    memory = { version: VERSION, choice, at: Date.now() };
     try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch { /* Essential preference; no tracking fallback. */ }
     open = false;
     sync();
