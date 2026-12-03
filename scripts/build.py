@@ -46,7 +46,7 @@ CSP = "; ".join([
     "style-src 'self'",
     "img-src 'self'",
     "font-src 'self'",
-    f"connect-src 'self' {ANALYTICS_ORIGIN} https://nymero.org/privacy/display https://cloudflareinsights.com",
+    f"connect-src 'self' {ANALYTICS_ORIGIN} https://cloudflareinsights.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
