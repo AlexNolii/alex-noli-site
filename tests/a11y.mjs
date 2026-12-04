@@ -42,6 +42,7 @@ const origin = `http://127.0.0.1:${server.address().port}${basePath}`;
 const pages = [
   { path: '', toggle: true },
   { path: 'blog/', toggle: true },
+  { path: 'blog/tva-internationale-automatisation.html', toggle: true },
   { path: 'blog/banque-vendre-international-depuis-france.html', toggle: true },
   { path: 'blog/sasu-ou-micro-bnc.html', toggle: true },
   { path: 'blog/designing-simulations-for-clearer-decisions.html', toggle: true },
