@@ -166,3 +166,8 @@ main:focus{outline:none}.diagram-scroll:focus-visible{outline:3px solid var(--ac
 .article-comparison caption{text-align:left;font-weight:600;margin-bottom:.6rem}
 .article-comparison th,.article-comparison td{padding:.5rem .3rem;border-bottom:1px solid currentColor;text-align:right}
 .article-comparison th:first-child{text-align:left}
+
+.article-comparison--text{table-layout:fixed;font-size:.9375rem}
+.article-comparison--text th,.article-comparison--text td{text-align:left;overflow-wrap:anywhere;vertical-align:top}
+.article-comparison--text th:first-child{width:26%}
+.article-comparison--text th:nth-child(2){width:23%}

@@ -171,16 +171,22 @@ def article_info(rel: str) -> dict:
     if not en:
         raise SystemExit(f"{rel}: expected an English <section data-en>")
     headline = en.find("h1").text()
-    post_meta = en.find("div", cls="post-meta").text()
+    post_meta_node = en.find("div", cls="post-meta")
+    post_meta = post_meta_node.text()
     found = re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4})", post_meta)
     if not found:
         raise SystemExit(f"{rel}: no 'Month D, YYYY' date in the English .post-meta")
     published = datetime.strptime(found.group(1), "%B %d, %Y").replace(tzinfo=timezone.utc)
+    updated = post_meta_node.attrs.get("data-updated")
+    modified = datetime.strptime(updated, "%Y-%m-%d").replace(tzinfo=timezone.utc) if updated else published
+    if modified < published:
+        raise SystemExit(f"{rel}: update date cannot precede publication")
     info.update(
         headline=headline,
         headline_fr=fr.find("h1").text() if fr and fr.find("h1") else None,
         category=post_meta.split("·")[0].strip(),
         published=published,
+        modified=modified,
     )
     return info
 
@@ -315,7 +321,7 @@ def sitemap(entries: list[tuple[str, datetime | None]]) -> str:
 
 
 def feed(blog: dict, articles: list[dict]) -> str:
-    newest = max(a["published"] for a in articles)
+    newest = max(a["modified"] for a in articles)
     out = [
         '<?xml version="1.0" encoding="utf-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
@@ -437,16 +443,17 @@ def build() -> dict[str, str]:
     render(privacy, "", privacy_ld)
     for a in articles:
         date = a["published"].date().isoformat()
+        modified = a["modified"].date().isoformat()
         ld = {"@type": "BlogPosting", "@id": f"{a['url']}#article", "headline": a["headline"], "description": a["description"],
-              "datePublished": date, "dateModified": date, "inLanguage": ["en", "fr"], "articleSection": a["category"],
+              "datePublished": date, "dateModified": modified, "inLanguage": ["en", "fr"], "articleSection": a["category"],
               "url": a["url"], "mainEntityOfPage": a["url"], "image": f"{SITE}/{IMAGE['path']}",
               "author": person_ref(), "publisher": person_ref(), "isPartOf": {"@type": "Blog", "@id": f"{blog['url']}#blog", "url": blog["url"]}}
         if a["headline_fr"]:
             ld["alternativeHeadline"] = a["headline_fr"]
         render(a, "../", ld, [f'<meta property="article:published_time" content="{date}">', f'<meta property="article:section" content="{escape(a["category"])}">'])
 
-    out["sitemap.xml"] = sitemap([(home["url"], None), (blog["url"], max(a["published"] for a in articles))]
-                                 + [(a["url"], a["published"]) for a in articles] + [(privacy["url"], None)])
+    out["sitemap.xml"] = sitemap([(home["url"], None), (blog["url"], max(a["modified"] for a in articles))]
+                                 + [(a["url"], a["modified"]) for a in articles] + [(privacy["url"], None)])
     out["feed.xml"] = feed(blog, articles)
     out["robots.txt"] = robots()
     out["llms.txt"] = llms(home, facts, blog, articles, privacy)
